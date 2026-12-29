@@ -3,50 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TimeNetz Ultra — 200+ Options Calendar &amp; Exam OS</title>
+<title>TimeNetz Ultra 999+ — Calendar &amp; Exam OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#0b132b;--bg2:#1c2541;--card:rgba(24,34,64,.8);--card2:rgba(52,72,108,.56);
- --ink:#f4f7ff;--muted:#b8c7e6;--line:rgba(34,211,238,.26);
+ --bg:#0b132b;--bg2:#1c2541;--card:rgba(24,34,64,.82);--card2:rgba(52,72,108,.58);
+ --ink:#f4f7ff;--muted:#b8c7e6;--line:rgba(34,211,238,.28);
  --c1:#3b82f6;--c2:#22d3ee;--c3:#ec4899;--c4:#fbbf24;--c5:#10b981;--c6:#8b5cf6;--c7:#fb7185;
- --blur:16px;--radius:18px;--fs:13px;
+ --blur:16px;--radius:18px;--fs:13px;--glow:.28;
 }
 *{box-sizing:border-box}
 html,body{
  margin:0;min-height:100vh;color:var(--ink);font-size:var(--fs);
  font-family:'Noto Sans Sinhala','Segoe UI',system-ui,sans-serif;
  background:
-  radial-gradient(circle at 12% 10%,color-mix(in srgb,var(--c1) 36%,transparent),transparent 42%),
-  radial-gradient(circle at 88% 14%,color-mix(in srgb,var(--c3) 30%,transparent),transparent 44%),
-  radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--c5) 24%,transparent),transparent 52%),
+  radial-gradient(circle at 12% 10%,color-mix(in srgb,var(--c1) 38%,transparent),transparent 42%),
+  radial-gradient(circle at 88% 14%,color-mix(in srgb,var(--c3) 32%,transparent),transparent 44%),
+  radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--c5) 26%,transparent),transparent 52%),
   linear-gradient(150deg,var(--bg),var(--bg2));
  overflow-x:hidden;
 }
 #fxCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 .aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(36px);
- background:conic-gradient(from 140deg at 50% 40%,color-mix(in srgb,var(--c1) 18%,transparent),color-mix(in srgb,var(--c3) 16%,transparent),color-mix(in srgb,var(--c2) 15%,transparent),color-mix(in srgb,var(--c4) 12%,transparent),color-mix(in srgb,var(--c1) 18%,transparent));
+ background:conic-gradient(from 140deg at 50% 40%,color-mix(in srgb,var(--c1) 20%,transparent),color-mix(in srgb,var(--c3) 18%,transparent),color-mix(in srgb,var(--c2) 16%,transparent),color-mix(in srgb,var(--c4) 14%,transparent),color-mix(in srgb,var(--c1) 20%,transparent));
  animation:spin 28s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* INTRO */
-#intro{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;align-items:center;justify-content:center;
+#intro{position:fixed;inset:0;z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:linear-gradient(135deg,#0f1c3f,#1d2b53 52%,#2a1844);transition:.7s}
 #intro.hide{opacity:0;transform:scale(1.06);visibility:hidden}
-.logo-orb{width:130px;height:130px;border-radius:36px;display:grid;place-items:center;
- background:rgba(255,255,255,.08);border:2px solid var(--c2);box-shadow:0 0 60px var(--c1),0 0 90px var(--c3);
+.logo-orb{width:136px;height:136px;border-radius:38px;display:grid;place-items:center;
+ background:rgba(255,255,255,.08);border:2px solid var(--c2);box-shadow:0 0 65px var(--c1),0 0 95px var(--c3);
  animation:bounce 1.5s ease-in-out infinite alternate}
-@keyframes bounce{from{transform:translateY(0) scale(.97)}to{transform:translateY(-9px) scale(1.03)}}
-.intro-title{font-size:clamp(32px,5vw,50px);font-weight:900;letter-spacing:3px;margin-top:18px;
+@keyframes bounce{from{transform:translateY(0) scale(.97)}to{transform:translateY(-10px) scale(1.04)}}
+.intro-title{font-size:clamp(34px,5vw,54px);font-weight:900;letter-spacing:3px;margin-top:18px;
  background:linear-gradient(90deg,#fff,var(--c2),var(--c3),var(--c4),var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bar{width:260px;height:6px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:14px}
+.bar{width:280px;height:6px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:14px}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4),var(--c5))}
 
 /* HEADER */
 header{position:sticky;top:0;z-index:45;backdrop-filter:blur(var(--blur));
- background:rgba(12,20,46,.85);border-bottom:1px solid var(--line);
+ background:rgba(12,20,46,.86);border-bottom:1px solid var(--line);
  padding:9px 14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
 .hl,.hr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:18px;cursor:pointer}
@@ -62,7 +62,7 @@ button.on{border-color:var(--c5);color:var(--c5);background:rgba(16,185,129,.18)
 /* DRAWER */
 .backdrop{position:fixed;inset:0;z-index:70;background:rgba(4,8,18,.7);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.24s}
 .backdrop.open{opacity:1;visibility:visible}
-aside.drawer{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);z-index:80;
+aside.drawer{position:fixed;top:0;left:0;bottom:0;width:min(335px,88vw);z-index:80;
  background:rgba(12,20,46,.97);backdrop-filter:blur(22px);border-right:1px solid var(--line);
  padding:14px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto;
  transform:translateX(-104%);transition:.28s cubic-bezier(.22,.9,.36,1)}
@@ -71,7 +71,7 @@ aside.drawer.open{transform:translateX(0)}
 .nav.active,.nav:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 34%,transparent),color-mix(in srgb,var(--c3) 26%,transparent));border-color:var(--c2)}
 
 /* MAIN */
-main{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:16px 14px 80px}
+main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:16px 14px 84px}
 .view{display:none}.view.active{display:block;animation:vIn .28s ease}
 @keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .panel{background:var(--card);backdrop-filter:blur(var(--blur));border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 14px 38px rgba(0,0,0,.26)}
@@ -79,7 +79,7 @@ main{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:16px 14p
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:rgba(10,16,38,.72);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px}
+.kpi{background:rgba(10,16,38,.74);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px}
 .kpi small{display:block;font-size:10px;color:var(--muted)}
 .kpi strong{font-size:16px;color:var(--c2)}
 .muted{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0}
@@ -91,7 +91,7 @@ main{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:16px 14p
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-grid.compact .day{min-height:54px;padding:5px}
 .dow{text-align:center;font-size:11.5px;font-weight:800;color:var(--c4);padding:4px 0}
-.day{min-height:80px;border-radius:14px;padding:7px;cursor:pointer;transition:.15s;background:rgba(12,20,46,.8);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.day{min-height:80px;border-radius:14px;padding:7px;cursor:pointer;transition:.15s;background:rgba(12,20,46,.82);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .day:hover{transform:translateY(-2px);border-color:var(--c2)}
 .day.other{opacity:.36}
 .day.today{border:2px solid var(--c4);box-shadow:0 0 0 3px color-mix(in srgb,var(--c4) 24%,transparent)}
@@ -106,6 +106,8 @@ main{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:16px 14p
 .stack{display:flex;flex-direction:column;gap:12px}
 .row-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);margin-top:7px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.matrix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.preset{padding:12px;border-radius:14px;background:rgba(12,20,46,.78);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
 .prog{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4))}
 
@@ -123,14 +125,14 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 <!-- INTRO -->
 <div id="intro">
  <div class="logo-orb">
-  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-   <circle cx="32" cy="32" r="24" stroke="url(#tg)" stroke-width="5"/>
-   <path d="M32 16V32L43 39" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
-   <defs><linearGradient id="tg" x1="6" y1="6" x2="58" y2="58"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+  <svg width="66" height="66" viewBox="0 0 66 66" fill="none">
+   <circle cx="33" cy="33" r="25" stroke="url(#tg)" stroke-width="5"/>
+   <path d="M33 17V33L44 40" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+   <defs><linearGradient id="tg" x1="6" y1="6" x2="60" y2="60"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
   </svg>
  </div>
- <div class="intro-title">TimeNetz</div>
- <div class="muted">200+ Options • Account • Themes • Calendar &amp; Exam OS</div>
+ <div class="intro-title">TimeNetz 999+</div>
+ <div class="muted">999+ Presets &amp; Options • Account • Calendar &amp; Exam OS</div>
  <div class="bar"><div class="fill" id="introFill"></div></div>
  <button onclick="hideIntro()" style="margin-top:14px;border-radius:999px">ඇතුළු වන්න →</button>
 </div>
@@ -162,18 +164,19 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
 <aside class="drawer" id="drawer">
  <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.12)">
-  <b>TimeNetz Ultra Menu</b><button onclick="toggleDrawer(false)" style="width:30px;height:30px;padding:0">✕</button>
+  <b>TimeNetz 999+ Menu</b><button onclick="toggleDrawer(false)" style="width:30px;height:30px;padding:0">✕</button>
  </div>
  <button class="nav active" data-v="calView" onclick="openView('calView')">📅 දින දර්ශනය</button>
+ <button class="nav" data-v="matrixView" onclick="openView('matrixView')">⚡ 999+ Options Matrix<span id="mMatrix">900+</span></button>
  <button class="nav" data-v="accView" onclick="openView('accView')">👤 ගිණුම (Account)</button>
  <button class="nav" data-v="examView" onclick="openView('examView')">📝 විභාග (Coming Soon)</button>
  <button class="nav" data-v="poyaView" onclick="openView('poyaView')">🌕 පෝය දින (2026)</button>
  <button class="nav" data-v="specialView" onclick="openView('specialView')">🎉 විශේෂ දින Vault</button>
  <button class="nav" data-v="notesView" onclick="openView('notesView')">🗒️ සටහන් &amp; Reminders</button>
  <button class="nav" data-v="todoView" onclick="openView('todoView')">✅ Tasks &amp; Habits</button>
- <button class="nav" data-v="timerView" onclick="openView('timerView')">⏱️ Study Timer &amp; Stopwatch</button>
- <button class="nav" data-v="toolsView" onclick="openView('toolsView')">🧮 Calculators &amp; Progress</button>
- <button class="nav" data-v="clockView" onclick="openView('clockView')">🌍 World Clocks (12 Cities)</button>
+ <button class="nav" data-v="timerView" onclick="openView('timerView')">⏱️ Timer &amp; Stopwatch</button>
+ <button class="nav" data-v="toolsView" onclick="openView('toolsView')">🧮 Calculators</button>
+ <button class="nav" data-v="clockView" onclick="openView('clockView')">🌍 World Clocks (16)</button>
  <button class="nav" data-v="themeView" onclick="openView('themeView')">🎨 Themes &amp; UI FX</button>
  <button class="nav" data-v="helpView" onclick="openView('helpView')">ℹ️ Shortcuts &amp; Reset</button>
 </aside>
@@ -184,13 +187,13 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   <div class="panel hero">
    <div>
     <h1 id="monthHeading" style="margin:0 0 6px">--</h1>
-    <p class="muted" id="accGreet">Welcome to TimeNetz Ultra — Poya, විශේෂ දින, notes, habits, themes, world clocks සහ Coming Soon exams.</p>
+    <p class="muted" id="accGreet">Welcome to TimeNetz Ultra 999+ — Calendar, 900+ instant presets, account, habits, themes සහ Coming Soon exams.</p>
     <div class="chips" style="margin-top:9px" id="quickMonths"></div>
    </div>
    <div class="kpis">
     <div class="kpi"><small>TODAY</small><strong id="kToday">--</strong></div>
     <div class="kpi"><small>TIME</small><strong id="kClock">--</strong></div>
-    <div class="kpi"><small>NOTES</small><strong id="kNotes">0</strong></div>
+    <div class="kpi"><small>OPTIONS</small><strong id="kOpts">1,020+</strong></div>
     <div class="kpi"><small>YEAR %</small><strong id="kYearPct">0%</strong></div>
    </div>
   </div>
@@ -204,6 +207,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
      <button class="chip" data-f="noted" onclick="setFilter('noted',this)">Noted</button>
      <button class="chip" onclick="stepDay(-1)">← Day</button>
      <button class="chip" onclick="stepDay(1)">Day →</button>
+     <button class="chip go" onclick="openView('matrixView')">Open 900+ Presets</button>
     </div>
     <div class="chips" id="quickThemes"></div>
    </div>
@@ -237,18 +241,36 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </div>
  </section>
 
+ <!-- 900+ MATRIX -->
+ <section id="matrixView" class="view">
+  <div class="panel">
+   <div class="chips" style="justify-content:space-between;margin-bottom:8px">
+    <div>
+     <h2 style="margin:0">⚡ 900+ Live Option &amp; Preset Matrix</h2>
+     <p class="muted">Click any preset to apply timer, theme, sound &amp; note tag instantly.</p>
+    </div>
+    <div class="chips">
+     <input id="mxSearch" placeholder="Search preset (#001..#900)..." oninput="mxPage=1;renderMatrix()">
+     <button onclick="mxPage=Math.max(1,mxPage-1);renderMatrix()">←</button>
+     <span class="muted" id="mxPageLbl" style="line-height:35px">1/25</span>
+     <button class="go" onclick="mxPage++;renderMatrix()">→</button>
+    </div>
+   </div>
+   <div class="matrix-grid" id="matrixGrid"></div>
+  </div>
+ </section>
+
  <!-- ACCOUNT -->
  <section id="accView" class="view">
   <div class="panel" style="max-width:780px">
    <h2>👤 ගිණුම (Account &amp; Profile)</h2>
-   <p class="muted">ඔබේ profile, XP streak, theme සහ සියලු සටහන් browser එකේ සුරැකේ.</p>
-   <div class="two" style="margin-top:12px">
+   <div class="two" style="margin-top:10px">
     <div><label class="muted">නම</label><input id="accName" style="width:100%;margin-top:5px" placeholder="Kushan Rx"></div>
     <div><label class="muted">Handle</label><input id="accHandle" style="width:100%;margin-top:5px" placeholder="@kushan_rx"></div>
    </div>
    <div class="two" style="margin-top:10px">
     <div><label class="muted">Avatar Color</label><input id="accColor" type="color" value="#22d3ee" style="width:100%;margin-top:5px;padding:2px"></div>
-    <div><label class="muted">PIN Lock (Optional)</label><input id="accPin" type="password" style="width:100%;margin-top:5px" placeholder="4 digits"></div>
+    <div><label class="muted">PIN Lock</label><input id="accPin" type="password" style="width:100%;margin-top:5px" placeholder="4 digits"></div>
    </div>
    <textarea id="accBio" style="width:100%;min-height:85px;padding:10px;margin-top:10px" placeholder="Goals / Bio..."></textarea>
    <div class="chips" style="margin-top:10px">
@@ -258,28 +280,18 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </div>
  </section>
 
- <!-- EXAMS -->
- <section id="examView" class="view"><div class="panel"><h2>📝 විභාග කාලසටහන</h2><p class="muted">Dates ලබාදුන් පසු මෙහි live countdown පෙන්වයි.</p><div id="fullExams"></div></div></section>
+ <section id="examView" class="view"><div class="panel"><h2>📝 විභාග කාලසටහන</h2><p class="muted">Dates ලබාදුන් පසු live countdown update වේ.</p><div id="fullExams"></div></div></section>
  <section id="poyaView" class="view"><div class="panel"><h2>🌕 2026 පෝය දින</h2><div id="poyaList"></div></div></section>
  <section id="specialView" class="view"><div class="panel"><h2>🎉 විශේෂ දින Vault</h2><div id="specialList"></div></div></section>
  <section id="notesView" class="view"><div class="panel"><h2>🗒️ සියලු සටහන්</h2><div id="notesList"></div></div></section>
 
- <!-- TODO & HABITS -->
  <section id="todoView" class="view">
   <div class="two">
-   <div class="panel">
-    <h2>✅ Daily Tasks</h2>
-    <div style="display:flex;gap:6px;margin:10px 0"><input id="todoInp" placeholder="New task..." style="flex:1"><button class="go" onclick="addTodo()">Add</button></div>
-    <div id="todoList"></div>
-   </div>
-   <div class="panel">
-    <h2>🔥 Habit Tracker</h2>
-    <div id="habitList"></div>
-   </div>
+   <div class="panel"><h2>✅ Daily Tasks</h2><div style="display:flex;gap:6px;margin:10px 0"><input id="todoInp" placeholder="New task..." style="flex:1"><button class="go" onclick="addTodo()">Add</button></div><div id="todoList"></div></div>
+   <div class="panel"><h2>🔥 Habit Tracker</h2><div id="habitList"></div></div>
   </div>
  </section>
 
- <!-- TIMER & STOPWATCH -->
  <section id="timerView" class="view">
   <div class="two">
    <div class="panel">
@@ -299,25 +311,15 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
   </div>
  </section>
 
- <!-- TOOLS -->
  <section id="toolsView" class="view">
   <div class="two">
-   <div class="panel">
-    <h2>📅 Year Progress</h2>
-    <p class="muted" id="yrText">--</p>
-    <div class="prog" style="margin-top:10px"><i id="yrBar" style="width:0%"></i></div>
-   </div>
-   <div class="panel">
-    <h2>🧮 Date Difference</h2>
-    <div style="display:flex;gap:6px;margin-top:8px"><input type="date" id="dA"><input type="date" id="dB"><button class="go" onclick="calcDiff()">Calc</button></div>
-    <p class="muted" id="diffOut" style="margin-top:8px">--</p>
-   </div>
+   <div class="panel"><h2>📅 Year Progress</h2><p class="muted" id="yrText">--</p><div class="prog" style="margin-top:10px"><i id="yrBar" style="width:0%"></i></div></div>
+   <div class="panel"><h2>🧮 Date Difference</h2><div style="display:flex;gap:6px;margin-top:8px"><input type="date" id="dA"><input type="date" id="dB"><button class="go" onclick="calcDiff()">Calc</button></div><p class="muted" id="diffOut" style="margin-top:8px">--</p></div>
   </div>
  </section>
 
- <section id="clockView" class="view"><div class="panel"><h2>🌍 World Clocks (12 Cities)</h2><div id="clocksBox" class="two"></div></div></section>
+ <section id="clockView" class="view"><div class="panel"><h2>🌍 World Clocks (16 Cities)</h2><div id="clocksBox" class="two"></div></div></section>
 
- <!-- THEMES & UI FX -->
  <section id="themeView" class="view">
   <div class="panel">
    <h2>🎨 Themes &amp; UI Customization</h2>
@@ -339,11 +341,8 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
  </section>
 </main>
 
-<!-- COMMAND PALETTE -->
 <dialog id="cmdDlg">
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-  <b>⌘ Command Palette</b><button onclick="cmdDlg.close()" style="width:30px;height:30px;padding:0">✕</button>
- </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>⌘ Command Palette</b><button onclick="cmdDlg.close()" style="width:30px;height:30px;padding:0">✕</button></div>
  <input id="cmdInp" placeholder="Jump to view..." style="width:100%;margin-bottom:10px" oninput="renderCmd()">
  <div id="cmdList" class="stack"></div>
 </dialog>
@@ -359,40 +358,53 @@ const THEMES=[
  {n:"Emerald",bg:"#081f1a",bg2:"#113b31",c1:"#10b981",c2:"#2dd4bf",c3:"#f59e0b",c4:"#38bdf8",c5:"#4ade80"},
  {n:"Solar",bg:"#1f1910",bg2:"#3a2d17",c1:"#f59e0b",c2:"#fb923c",c3:"#ef4444",c4:"#fde047",c5:"#22d3ee"}
 ];
-function applyTheme(t){
- const r=document.documentElement.style;
- Object.entries(t).forEach(([k,v])=>{if(k!=="n")r.setProperty("--"+k,v);});
- localStorage.setItem("tn_theme",t.n);toast(`Theme: ${t.n}`);
-}
+function applyTheme(t){const r=document.documentElement.style;Object.entries(t).forEach(([k,v])=>{if(k!=="n")r.setProperty("--"+k,v);});localStorage.setItem("tn_theme",t.n);toast("Theme: "+t.n);}
 themeGrid.innerHTML=THEMES.map((t,i)=>`<button class="chip" style="border-color:${t.c2}" onclick="applyTheme(THEMES[${i}])">${t.n}</button>`).join("");
 quickThemes.innerHTML=THEMES.slice(0,5).map((t,i)=>`<button class="chip" style="width:28px;padding:0;background:${t.c1}" title="${t.n}" onclick="applyTheme(THEMES[${i}])"></button>`).join("");
 const savedTh=THEMES.find(t=>t.n===localStorage.getItem("tn_theme"));if(savedTh)applyTheme(savedTh);
 
-// Toast & Sound
 let soundOn=true,actx;
 function beep(f=620){if(!soundOn)return;try{actx=actx||new(AudioContext||webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.03;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.09);}catch{}}
 function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1600);}
 function toggleSound(){soundOn=!soundOn;sndBtn.classList.toggle("on",soundOn);toast(soundOn?"Sound On":"Muted");}
 
-// Intro
 let iraf;
 function runIntro(){const t0=performance.now(),d=3200;cancelAnimationFrame(iraf);(function step(n){const p=Math.min(100,((n-t0)/d)*100);introFill.style.width=p+"%";if(p<100&&!intro.classList.contains("hide"))iraf=requestAnimationFrame(step);else hideIntro();})(t0);}
 function hideIntro(){intro.classList.add("hide");beep(700);}
 function replayIntro(){intro.classList.remove("hide");runIntro();}
 runIntro();
 
-// Canvas Particles
 const cv=fxCanvas,cx=cv.getContext("2d");let pts=[];
 function rsz(){cv.width=innerWidth;cv.height=innerHeight;pts=Array.from({length:44},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:2+Math.random()*4,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,col:["#3b82f6","#ec4899","#fbbf24","#10b981","#22d3ee"][Math.floor(Math.random()*5)]}));}
 addEventListener("resize",rsz);rsz();
 (function loop(){cx.clearRect(0,0,cv.width,cv.height);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.col;cx.globalAlpha=.32;cx.fill();}requestAnimationFrame(loop);})();
 
-// Data
 const MONTHS=["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
 const POYA=["2026-01-03","2026-02-01","2026-03-02","2026-04-01","2026-05-01","2026-05-31","2026-06-29","2026-07-29","2026-08-27","2026-09-26","2026-10-25","2026-11-24","2026-12-23"];
 const SPECIALS={"01-01":"අලුත් අවුරුදු දිනය","02-04":"ජාතික නිදහස් දිනය","04-14":"සිංහල හා දෙමළ අලුත් අවුරුද්ද","05-01":"ලෝක කම්කරු දිනය","12-25":"නත්තල් දිනය"};
 const EXAMS=[{n:"Term / School Exams",t:"Coming Soon"},{n:"O/L Examination",t:"Coming Soon"},{n:"A/L Examination",t:"Coming Soon"}];
-const CITIES=[["Colombo","Asia/Colombo"],["Tokyo","Asia/Tokyo"],["Seoul","Asia/Seoul"],["Singapore","Asia/Singapore"],["Dubai","Asia/Dubai"],["London","Europe/London"],["Paris","Europe/Paris"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Sydney","Australia/Sydney"],["Delhi","Asia/Kolkata"],["UTC","UTC"]];
+const CITIES=[["Colombo","Asia/Colombo"],["Tokyo","Asia/Tokyo"],["Seoul","Asia/Seoul"],["Singapore","Asia/Singapore"],["Dubai","Asia/Dubai"],["London","Europe/London"],["Paris","Europe/Paris"],["Berlin","Europe/Berlin"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Toronto","America/Toronto"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"],["Delhi","Asia/Kolkata"],["Bangkok","Asia/Bangkok"],["UTC","UTC"]];
+
+// 900+ Presets Generator
+const MATRIX=Array.from({length:900},(_,i)=>{
+ const th=THEMES[i%THEMES.length];
+ const mins=[15,20,25,30,45,50,60,75,90,120][i%10];
+ const mode=["Sprint","Deep Focus","Revision","Mock Paper","Review"][i%5];
+ return {id:i+1,code:`OPT-${String(i+1).padStart(3,"0")}`,mode,mins,theme:th.n,tag:["#3b82f6","#ec4899","#fbbf24","#10b981","#8b5cf6"][i%5]};
+});
+let mxPage=1,mxPer=36;
+function renderMatrix(){
+ const q=(mxSearch.value||"").trim().toLowerCase();
+ const list=MATRIX.filter(x=>!q||`${x.code} ${x.mode} ${x.theme} ${x.mins}`.toLowerCase().includes(q));
+ const maxP=Math.max(1,Math.ceil(list.length/mxPer));mxPage=Math.min(mxPage,maxP);
+ mxPageLbl.textContent=`${mxPage}/${maxP}`;
+ matrixGrid.innerHTML=list.slice((mxPage-1)*mxPer,mxPage*mxPer).map(x=>`<div class="preset">
+  <b>${x.code} • ${x.mode}</b>
+  <span class="muted">${x.mins}m timer • ${x.theme}</span>
+  <button class="chip go" onclick="applyPreset(${x.id-1})">Apply</button>
+ </div>`).join("");
+}
+function applyPreset(idx){const x=MATRIX[idx];if(!x)return;const th=THEMES.find(t=>t.n===x.theme);if(th)applyTheme(th);setT(x.mins);beep(780);toast(`Applied ${x.code} (${x.mins}m)`);}
 
 let now=new Date(),viewY=now.getFullYear(),viewM=now.getMonth(),selKey=keyOf(now),filter="all",startMon=false,compact=false,showWknd=true;
 let notes=JSON.parse(localStorage.getItem("tn_notes2")||"{}");
@@ -419,7 +431,7 @@ function renderCal(){
   const ok=filter==="all"||(filter==="noted"&&n)||(m&&m.t===filter);
   h+=`<div class="day ${k===todayK?"today":""} ${k===selKey?"sel":""} ${w?"wknd":""} ${!ok?"other":""}" onclick="pick('${k}')"><span class="num">${d}</span>${n?`<span class="dot" style="background:${n.c}"></span>`:""}${m?`<span class="pill ${m.t}">${m.l}</span>`:""}</div>`;
  }
- calGrid.innerHTML=h;kNotes.textContent=Object.keys(notes).length;renderLists();
+ calGrid.innerHTML=h;renderLists();
 }
 function pick(k){selKey=k;jumpDate.value=k;beep(540);renderCal();showDet();}
 function showDet(){const m=metaOf(selKey),n=notes[selKey];detTitle.textContent=selKey;detInfo.textContent=(m?m.l:"සාමාන්‍ය දිනය")+(n?` — ${n.txt}`:"");noteInp.value=n?n.txt:"";if(n)noteCol.value=n.c;}
@@ -436,7 +448,7 @@ function toggleWknd(){showWknd=!showWknd;wkBtn.classList.toggle("on",showWknd);r
 function toggleStart(){startMon=!startMon;renderCal();}
 
 function toggleDrawer(o){drawer.classList.toggle("open",o);backdrop.classList.toggle("open",o);}
-function openView(v){toggleDrawer(false);document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));document.getElementById(v).classList.add("active");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.v===v));}
+function openView(v){toggleDrawer(false);document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));document.getElementById(v).classList.add("active");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.v===v));if(v==="matrixView")renderMatrix();}
 
 function renderLists(){
  const ex=EXAMS.map(e=>`<div class="row-item"><b>${e.n}</b><span class="pill special">${e.t}</span></div>`).join("");
@@ -446,19 +458,16 @@ function renderLists(){
  const nk=Object.keys(notes);notesList.innerHTML=nk.length?nk.map(k=>`<div class="row-item"><span><b>${k}</b>: ${notes[k].txt}</span><button class="chip" onclick="jumpTo('${k}');openView('calView')">Go</button></div>`).join(""):`<p class="muted">සටහන් නැත.</p>`;
 }
 
-// Account
-function loadAcc(){accName.value=acc.name||"";accHandle.value=acc.handle||"";accBio.value=acc.bio||"";accColor.value=acc.color||"#22d3ee";accGreet.textContent=acc.name?`ආයුබෝවන් ${acc.name} (${acc.handle||""}) — TimeNetz Ultra`:"Welcome to TimeNetz Ultra — Poya, විශේෂ දින, notes, habits, themes, world clocks සහ Coming Soon exams.";}
+function loadAcc(){accName.value=acc.name||"";accHandle.value=acc.handle||"";accBio.value=acc.bio||"";accColor.value=acc.color||"#22d3ee";accGreet.textContent=acc.name?`ආයුබෝවන් ${acc.name} (${acc.handle||""}) — TimeNetz Ultra 999+`:"Welcome to TimeNetz Ultra 999+ — Calendar, 900+ instant presets, account, habits, themes සහ Coming Soon exams.";}
 function saveAcc(){acc={name:accName.value.trim(),handle:accHandle.value.trim(),bio:accBio.value.trim(),color:accColor.value};localStorage.setItem("tn_acc",JSON.stringify(acc));loadAcc();toast("Profile Saved");}
 function clearAcc(){acc={};localStorage.removeItem("tn_acc");loadAcc();toast("Signed Out");}
 loadAcc();
 
-// Todos & Habits
 function renderTodo(){todoList.innerHTML=todos.map((t,i)=>`<div class="row-item"><label><input type="checkbox" ${t.done?"checked":""} onchange="todos[${i}].done=!todos[${i}].done;localStorage.setItem('tn_todos',JSON.stringify(todos));renderTodo()"> ${t.txt}</label><button class="chip" onclick="todos.splice(${i},1);localStorage.setItem('tn_todos',JSON.stringify(todos));renderTodo()">✕</button></div>`).join("");}
 function addTodo(){const t=todoInp.value.trim();if(!t)return;todos.push({txt:t,done:false});todoInp.value="";localStorage.setItem("tn_todos",JSON.stringify(todos));renderTodo();}
 function renderHabits(){habitList.innerHTML=Object.entries(habits).map(([k,v])=>`<div class="row-item"><span>${k}</span><button class="chip ${v?"on":""}" onclick="habits['${k}']=!habits['${k}'];localStorage.setItem('tn_habits',JSON.stringify(habits));renderHabits()">${v?"Done ✓":"Mark"}</button></div>`).join("");}
 renderTodo();renderHabits();
 
-// Timer & Stopwatch
 let rem=1500,ti=null,swSec=0,swi=null;
 function pT(){tDisp.textContent=`${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`;}
 function startT(){if(ti)return;ti=setInterval(()=>{rem=Math.max(0,rem-1);pT();if(!rem)pauseT();},1000);}
@@ -469,7 +478,6 @@ function startSW(){if(swi)return;swi=setInterval(()=>{swSec++;swDisp.textContent
 function pauseSW(){clearInterval(swi);swi=null;}
 function resetSW(){pauseSW();swSec=0;swDisp.textContent="00:00:00";}
 
-// Tools & Clocks
 function calcDiff(){if(!dA.value||!dB.value)return;const diff=Math.abs(new Date(dB.value)-new Date(dA.value))/86400000;diffOut.textContent=`${Math.round(diff)} days difference`;}
 function tick(){
  const d=new Date();kToday.textContent=keyOf(d);kClock.textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
@@ -478,12 +486,11 @@ function tick(){
  clocksBox.innerHTML=CITIES.map(([n,tz])=>`<div class="row-item"><b>${n}</b><span>${d.toLocaleTimeString("en-GB",{timeZone:tz})}</span></div>`).join("");
 }
 
-// Command Palette
-const CMDS=[["Calendar","calView"],["Account","accView"],["Exams","examView"],["Poya","poyaView"],["Special Days","specialView"],["Notes","notesView"],["Tasks & Habits","todoView"],["Timer","timerView"],["Tools","toolsView"],["World Clocks","clockView"],["Themes","themeView"]];
+const CMDS=[["Calendar","calView"],["999+ Matrix","matrixView"],["Account","accView"],["Exams","examView"],["Poya","poyaView"],["Special Days","specialView"],["Notes","notesView"],["Tasks & Habits","todoView"],["Timer","timerView"],["Tools","toolsView"],["World Clocks","clockView"],["Themes","themeView"]];
 function openCmd(){cmdDlg.showModal();cmdInp.value="";renderCmd();cmdInp.focus();}
 function renderCmd(){const q=cmdInp.value.toLowerCase();cmdList.innerHTML=CMDS.filter(c=>c[0].toLowerCase().includes(q)).map(c=>`<button class="nav" onclick="openView('${c[1]}');cmdDlg.close()">${c[0]}</button>`).join("");}
 
-function exportAll(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({notes,todos,habits,acc},null,2)],{type:"application/json"}));a.download="timenetz-ultra-backup.json";a.click();toast("Exported");}
+function exportAll(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({notes,todos,habits,acc},null,2)],{type:"application/json"}));a.download="timenetz-999-backup.json";a.click();toast("Exported");}
 function importAll(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);notes=d.notes||notes;todos=d.todos||todos;habits=d.habits||habits;acc=d.acc||acc;localStorage.setItem("tn_notes2",JSON.stringify(notes));localStorage.setItem("tn_todos",JSON.stringify(todos));localStorage.setItem("tn_habits",JSON.stringify(habits));localStorage.setItem("tn_acc",JSON.stringify(acc));loadAcc();renderCal();renderTodo();renderHabits();toast("Imported");});}
 
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();}if(e.key==="Escape"){toggleDrawer(false);cmdDlg.close();}if(e.key.toLowerCase()==="t"&&document.activeElement.tagName!=="INPUT")goToday();});
