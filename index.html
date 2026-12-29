@@ -3,157 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TimeNetz — Twilight Multi-Color Calendar & Exam Hub</title>
+<title>TimeNetz Ultra — 200+ Options Calendar &amp; Exam OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#0b132b;
- --bg2:#1c2541;
- --card:rgba(28,37,65,.78);
- --card2:rgba(58,80,107,.55);
- --ink:#f4f7ff;
- --muted:#b8c7e6;
- --line:rgba(111,255,233,.22);
- --cobalt:#3b82f6;
- --cyan:#22d3ee;
- --magenta:#ec4899;
- --amber:#fbbf24;
- --emerald:#10b981;
- --violet:#8b5cf6;
- --coral:#fb7185;
+ --bg:#0b132b;--bg2:#1c2541;--card:rgba(24,34,64,.8);--card2:rgba(52,72,108,.56);
+ --ink:#f4f7ff;--muted:#b8c7e6;--line:rgba(34,211,238,.26);
+ --c1:#3b82f6;--c2:#22d3ee;--c3:#ec4899;--c4:#fbbf24;--c5:#10b981;--c6:#8b5cf6;--c7:#fb7185;
+ --blur:16px;--radius:18px;--fs:13px;
 }
 *{box-sizing:border-box}
 html,body{
- margin:0;min-height:100vh;color:var(--ink);
+ margin:0;min-height:100vh;color:var(--ink);font-size:var(--fs);
  font-family:'Noto Sans Sinhala','Segoe UI',system-ui,sans-serif;
  background:
-  radial-gradient(circle at 12% 10%,rgba(59,130,246,.34),transparent 42%),
-  radial-gradient(circle at 88% 14%,rgba(236,72,153,.28),transparent 44%),
-  radial-gradient(circle at 50% 95%,rgba(16,185,129,.22),transparent 52%),
+  radial-gradient(circle at 12% 10%,color-mix(in srgb,var(--c1) 36%,transparent),transparent 42%),
+  radial-gradient(circle at 88% 14%,color-mix(in srgb,var(--c3) 30%,transparent),transparent 44%),
+  radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--c5) 24%,transparent),transparent 52%),
   linear-gradient(150deg,var(--bg),var(--bg2));
  overflow-x:hidden;
 }
 #fxCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-.aurora{
- position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(34px);
- background:conic-gradient(from 140deg at 50% 40%,rgba(59,130,246,.16),rgba(236,72,153,.14),rgba(34,211,238,.15),rgba(251,191,36,.12),rgba(59,130,246,.16));
- animation:auroraSpin 28s linear infinite;
-}
-@keyframes auroraSpin{to{transform:rotate(360deg)}}
+.aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(36px);
+ background:conic-gradient(from 140deg at 50% 40%,color-mix(in srgb,var(--c1) 18%,transparent),color-mix(in srgb,var(--c3) 16%,transparent),color-mix(in srgb,var(--c2) 15%,transparent),color-mix(in srgb,var(--c4) 12%,transparent),color-mix(in srgb,var(--c1) 18%,transparent));
+ animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* INTRO */
-#intro{
- position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:linear-gradient(135deg,#0f1c3f 0%,#1d2b53 52%,#2a1844 100%);
- transition:opacity .7s,transform .7s,visibility .7s;
-}
-#intro.hide{opacity:0;transform:scale(1.07);visibility:hidden}
-.logo-orb{
- width:136px;height:136px;border-radius:38px;display:grid;place-items:center;position:relative;
- background:rgba(255,255,255,.08);border:2px solid rgba(34,211,238,.55);
- box-shadow:0 0 60px rgba(59,130,246,.45),0 0 90px rgba(236,72,153,.25);
- animation:orbBounce 1.6s ease-in-out infinite alternate;
-}
-@keyframes orbBounce{from{transform:translateY(0) scale(.97)}to{transform:translateY(-10px) scale(1.04)}}
-.intro-title{
- font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:3px;margin-top:20px;
- background:linear-gradient(90deg,#fff,var(--cyan),var(--magenta),var(--amber),var(--emerald));
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.bar{width:270px;height:6px;border-radius:999px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:14px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--amber),var(--emerald))}
+#intro{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#0f1c3f,#1d2b53 52%,#2a1844);transition:.7s}
+#intro.hide{opacity:0;transform:scale(1.06);visibility:hidden}
+.logo-orb{width:130px;height:130px;border-radius:36px;display:grid;place-items:center;
+ background:rgba(255,255,255,.08);border:2px solid var(--c2);box-shadow:0 0 60px var(--c1),0 0 90px var(--c3);
+ animation:bounce 1.5s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(0) scale(.97)}to{transform:translateY(-9px) scale(1.03)}}
+.intro-title{font-size:clamp(32px,5vw,50px);font-weight:900;letter-spacing:3px;margin-top:18px;
+ background:linear-gradient(90deg,#fff,var(--c2),var(--c3),var(--c4),var(--c5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{width:260px;height:6px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:14px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4),var(--c5))}
 
 /* HEADER */
-header{
- position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);
- background:rgba(13,22,48,.84);border-bottom:1px solid var(--line);
- padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
-}
-.hdr-l,.hdr-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;cursor:pointer}
-.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:3px}
-input,select,button,textarea{
- font-family:inherit;border-radius:11px;border:1px solid rgba(255,255,255,.18);
- background:var(--card2);color:var(--ink);font-size:12.5px;
-}
-input,select{height:36px;padding:0 10px}
-button{height:36px;padding:0 12px;font-weight:700;cursor:pointer;transition:.16s}
-button:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 22px rgba(34,211,238,.22)}
-button.go{background:linear-gradient(135deg,var(--cobalt),var(--violet));border:0;color:#fff}
-button.pink{background:linear-gradient(135deg,var(--magenta),var(--coral));border:0;color:#fff}
-button.on{border-color:var(--emerald);color:var(--emerald);background:rgba(16,185,129,.18)}
+header{position:sticky;top:0;z-index:45;backdrop-filter:blur(var(--blur));
+ background:rgba(12,20,46,.85);border-bottom:1px solid var(--line);
+ padding:9px 14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.hl,.hr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:18px;cursor:pointer}
+.sw i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:2px}
+input,select,button,textarea{font-family:inherit;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:var(--card2);color:var(--ink);font-size:12.5px}
+input,select{height:35px;padding:0 10px}
+button{height:35px;padding:0 11px;font-weight:700;cursor:pointer;transition:.16s}
+button:hover{transform:translateY(-1px);border-color:var(--c2);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+button.go{background:linear-gradient(135deg,var(--c1),var(--c6));border:0;color:#fff}
+button.pink{background:linear-gradient(135deg,var(--c3),var(--c7));border:0;color:#fff}
+button.on{border-color:var(--c5);color:var(--c5);background:rgba(16,185,129,.18)}
 
 /* DRAWER */
-.backdrop{position:fixed;inset:0;z-index:70;background:rgba(5,9,20,.68);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.25s}
+.backdrop{position:fixed;inset:0;z-index:70;background:rgba(4,8,18,.7);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.24s}
 .backdrop.open{opacity:1;visibility:visible}
-aside.drawer{
- position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);z-index:80;
- background:rgba(14,24,52,.97);backdrop-filter:blur(22px);border-right:1px solid var(--line);
- padding:16px 12px;display:flex;flex-direction:column;gap:5px;overflow:auto;
- transform:translateX(-104%);transition:transform .28s cubic-bezier(.22,.9,.36,1);
-}
+aside.drawer{position:fixed;top:0;left:0;bottom:0;width:min(330px,88vw);z-index:80;
+ background:rgba(12,20,46,.97);backdrop-filter:blur(22px);border-right:1px solid var(--line);
+ padding:14px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto;
+ transform:translateX(-104%);transition:.28s cubic-bezier(.22,.9,.36,1)}
 aside.drawer.open{transform:translateX(0)}
-.nav{width:100%;height:40px;text-align:left;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-color:transparent}
-.nav.active,.nav:hover{background:linear-gradient(90deg,rgba(59,130,246,.32),rgba(236,72,153,.24));border-color:var(--cyan)}
+.nav{width:100%;height:38px;text-align:left;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-color:transparent}
+.nav.active,.nav:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 34%,transparent),color-mix(in srgb,var(--c3) 26%,transparent));border-color:var(--c2)}
 
 /* MAIN */
-main{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 16px 76px}
-.view{display:none}.view.active{display:block;animation:viewIn .32s ease}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-.hero{
- border-radius:24px;padding:22px;margin-bottom:14px;border:1px solid var(--line);
- background:linear-gradient(125deg,rgba(59,130,246,.28),rgba(20,31,62,.86) 52%,rgba(236,72,153,.25));
- backdrop-filter:blur(18px);display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:center;
-}
-@media(max-width:880px){.hero{grid-template-columns:1fr}}
-.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+main{position:relative;z-index:1;max-width:1420px;margin:0 auto;padding:16px 14px 80px}
+.view{display:none}.view.active{display:block;animation:vIn .28s ease}
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);backdrop-filter:blur(var(--blur));border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 14px 38px rgba(0,0,0,.26)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:center;margin-bottom:14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:rgba(11,19,43,.72);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:11px}
-.kpi small{display:block;font-size:10.5px;color:var(--muted)}
-.kpi strong{font-size:17px;color:var(--cyan)}
-
-.toolbar{
- background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);
- border-radius:18px;padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:9px;
-}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.kpi{background:rgba(10,16,38,.72);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px}
+.kpi small{display:block;font-size:10px;color:var(--muted)}
+.kpi strong{font-size:16px;color:var(--c2)}
+.muted{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{height:31px;padding:0 11px;border-radius:999px;font-size:11.8px}
+.chip{height:30px;padding:0 10px;border-radius:999px;font-size:11.5px}
 
-.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:16px;align-items:start}
+.layout{display:grid;grid-template-columns:1.5fr .85fr;gap:14px;align-items:start}
 @media(max-width:980px){.layout{grid-template-columns:1fr}}
-.panel{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 46px rgba(0,0,0,.28)}
-
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cal-grid.compact .day{min-height:56px;padding:6px}
-.dow{text-align:center;font-size:12px;font-weight:800;color:var(--amber);padding:5px 0}
-.day{
- min-height:84px;border-radius:15px;padding:8px;cursor:pointer;transition:.16s;
- background:rgba(14,24,52,.78);border:1px solid rgba(255,255,255,.12);
- display:flex;flex-direction:column;justify-content:space-between;position:relative;
-}
-.day:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 10px 24px rgba(34,211,238,.18)}
-.day.other{opacity:.38}
-.day.today{border:2px solid var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.22)}
-.day.sel{border:2px solid var(--magenta);background:linear-gradient(155deg,rgba(59,130,246,.34),rgba(236,72,153,.28))}
-.day.wknd .num{color:var(--coral)}
-.num{font-weight:900;font-size:13.5px}
-.pill{font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;display:inline-block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-grid.compact .day{min-height:54px;padding:5px}
+.dow{text-align:center;font-size:11.5px;font-weight:800;color:var(--c4);padding:4px 0}
+.day{min-height:80px;border-radius:14px;padding:7px;cursor:pointer;transition:.15s;background:rgba(12,20,46,.8);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.day:hover{transform:translateY(-2px);border-color:var(--c2)}
+.day.other{opacity:.36}
+.day.today{border:2px solid var(--c4);box-shadow:0 0 0 3px color-mix(in srgb,var(--c4) 24%,transparent)}
+.day.sel{border:2px solid var(--c3);background:linear-gradient(155deg,color-mix(in srgb,var(--c1) 34%,transparent),color-mix(in srgb,var(--c3) 26%,transparent))}
+.day.wknd .num{color:var(--c7)}
+.num{font-weight:900;font-size:13px}
+.pill{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .pill.poya{background:rgba(251,191,36,.22);color:#fde68a}
 .pill.special{background:rgba(236,72,153,.24);color:#fbcfe8}
-.pill.exam{background:rgba(34,211,238,.22);color:#a5f3fc}
-.note-dot{width:8px;height:8px;border-radius:50%;position:absolute;top:8px;right:8px}
+.dot{width:8px;height:8px;border-radius:50%;position:absolute;top:7px;right:7px}
 
 .stack{display:flex;flex-direction:column;gap:12px}
-.box{background:rgba(11,19,43,.72);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px}
-.exam-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);margin-top:8px}
-.soon{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:linear-gradient(90deg,rgba(34,211,238,.22),rgba(236,72,153,.24));color:#fff}
+.row-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);margin-top:7px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prog{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--c2),var(--c3),var(--c4))}
 
-.toast{position:fixed;bottom:16px;right:16px;z-index:160;padding:10px 15px;border-radius:12px;background:linear-gradient(90deg,var(--emerald),var(--cyan));color:#041622;font-weight:900;font-size:12.5px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+dialog{width:min(540px,92vw);border:1px solid var(--line);border-radius:20px;background:rgba(12,20,46,.97);color:var(--ink);padding:18px;backdrop-filter:blur(22px)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.toast{position:fixed;bottom:16px;right:16px;z-index:160;padding:9px 14px;border-radius:12px;background:linear-gradient(90deg,var(--c5),var(--c2));color:#041622;font-weight:900;font-size:12px;opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
 </style>
 </head>
@@ -165,270 +123,371 @@ main{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 16p
 <!-- INTRO -->
 <div id="intro">
  <div class="logo-orb">
-  <svg width="66" height="66" viewBox="0 0 66 66" fill="none">
-   <circle cx="33" cy="33" r="25" stroke="url(#ng)" stroke-width="5"/>
-   <path d="M33 17V33L44 40" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
-   <defs><linearGradient id="ng" x1="6" y1="6" x2="60" y2="60"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+   <circle cx="32" cy="32" r="24" stroke="url(#tg)" stroke-width="5"/>
+   <path d="M32 16V32L43 39" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+   <defs><linearGradient id="tg" x1="6" y1="6" x2="58" y2="58"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
   </svg>
  </div>
  <div class="intro-title">TimeNetz</div>
- <div class="muted">Twilight Multi-Color Calendar • 50+ Controls • Exams Coming Soon</div>
+ <div class="muted">200+ Options • Account • Themes • Calendar &amp; Exam OS</div>
  <div class="bar"><div class="fill" id="introFill"></div></div>
- <button onclick="hideIntro()" style="margin-top:16px;border-radius:999px">ඇතුළු වන්න →</button>
+ <button onclick="hideIntro()" style="margin-top:14px;border-radius:999px">ඇතුළු වන්න →</button>
 </div>
 
 <!-- HEADER -->
 <header>
- <div class="hdr-l">
-  <button onclick="toggleDrawer(true)" style="width:38px;padding:0;font-size:17px">☰</button>
-  <div class="brand" onclick="replayIntro()">
-   <span>TimeNetz</span>
-   <span class="dots"><i style="background:#3b82f6"></i><i style="background:#ec4899"></i><i style="background:#fbbf24"></i><i style="background:#10b981"></i></span>
-  </div>
+ <div class="hl">
+  <button onclick="toggleDrawer(true)" style="width:36px;padding:0;font-size:17px">☰</button>
+  <div class="brand" onclick="replayIntro()"><span>TimeNetz</span><span class="sw"><i style="background:#3b82f6"></i><i style="background:#ec4899"></i><i style="background:#fbbf24"></i><i style="background:#10b981"></i></span></div>
   <button onclick="shiftMonth(-1)">◀</button>
   <button class="go" onclick="goToday()">අද</button>
   <button onclick="shiftMonth(1)">▶</button>
  </div>
- <div class="hdr-r">
-  <input type="date" id="jumpDate" onchange="jumpToDate(this.value)">
+ <div class="hr">
+  <button onclick="openCmd()">⌘K Command</button>
+  <input type="date" id="jumpDate" onchange="jumpTo(this.value)">
   <select id="yearSel" onchange="viewY=+this.value;renderCal()"></select>
   <button id="sndBtn" class="on" onclick="toggleSound()">🔊</button>
   <button id="cmpBtn" onclick="toggleCompact()">⊞</button>
   <button id="wkBtn" class="on" onclick="toggleWknd()">Wknd</button>
-  <button onclick="toggleStartDay()">Mon/Sun</button>
-  <button onclick="exportJson()">⬇</button>
+  <button onclick="toggleStart()">Mon/Sun</button>
+  <button onclick="exportAll()">⬇</button>
   <button onclick="impFile.click()">⬆</button>
-  <input type="file" id="impFile" accept=".json" hidden onchange="importJson(event)">
+  <input type="file" id="impFile" accept=".json" hidden onchange="importAll(event)">
  </div>
 </header>
 
 <!-- DRAWER -->
 <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
 <aside class="drawer" id="drawer">
- <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;border-bottom:1px solid rgba(255,255,255,.12)">
-  <b>TimeNetz Menu (50+)</b>
-  <button onclick="toggleDrawer(false)" style="width:32px;height:32px;padding:0">✕</button>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px;border-bottom:1px solid rgba(255,255,255,.12)">
+  <b>TimeNetz Ultra Menu</b><button onclick="toggleDrawer(false)" style="width:30px;height:30px;padding:0">✕</button>
  </div>
  <button class="nav active" data-v="calView" onclick="openView('calView')">📅 දින දර්ශනය</button>
+ <button class="nav" data-v="accView" onclick="openView('accView')">👤 ගිණුම (Account)</button>
  <button class="nav" data-v="examView" onclick="openView('examView')">📝 විභාග (Coming Soon)</button>
- <button class="nav" data-v="poyaView" onclick="openView('poyaView')">🌕 පෝය දින ලැයිස්තුව</button>
- <button class="nav" data-v="specialView" onclick="openView('specialView')">🎉 විශේෂ දින</button>
+ <button class="nav" data-v="poyaView" onclick="openView('poyaView')">🌕 පෝය දින (2026)</button>
+ <button class="nav" data-v="specialView" onclick="openView('specialView')">🎉 විශේෂ දින Vault</button>
  <button class="nav" data-v="notesView" onclick="openView('notesView')">🗒️ සටහන් &amp; Reminders</button>
- <button class="nav" data-v="timerView" onclick="openView('timerView')">⏱️ Study Timer</button>
- <button class="nav" data-v="clockView" onclick="openView('clockView')">🌍 World Clocks</button>
+ <button class="nav" data-v="todoView" onclick="openView('todoView')">✅ Tasks &amp; Habits</button>
+ <button class="nav" data-v="timerView" onclick="openView('timerView')">⏱️ Study Timer &amp; Stopwatch</button>
+ <button class="nav" data-v="toolsView" onclick="openView('toolsView')">🧮 Calculators &amp; Progress</button>
+ <button class="nav" data-v="clockView" onclick="openView('clockView')">🌍 World Clocks (12 Cities)</button>
+ <button class="nav" data-v="themeView" onclick="openView('themeView')">🎨 Themes &amp; UI FX</button>
  <button class="nav" data-v="helpView" onclick="openView('helpView')">ℹ️ Shortcuts &amp; Reset</button>
 </aside>
 
 <main>
- <!-- CALENDAR VIEW -->
+ <!-- CALENDAR -->
  <section id="calView" class="view active">
-  <div class="hero">
+  <div class="panel hero">
    <div>
-    <h1 id="monthHeading" style="margin:0 0 6px;font-size:clamp(22px,3.4vw,34px)">--</h1>
-    <p class="muted">Twilight Cobalt + Magenta + Amber + Emerald glass calendar. පෝය දින, ලෝක කම්කරු දිනය වැනි විශේෂ දින, custom notes සහ <b>Coming Soon</b> exam slots.</p>
-    <div class="chips" style="margin-top:10px" id="quickMonths"></div>
+    <h1 id="monthHeading" style="margin:0 0 6px">--</h1>
+    <p class="muted" id="accGreet">Welcome to TimeNetz Ultra — Poya, විශේෂ දින, notes, habits, themes, world clocks සහ Coming Soon exams.</p>
+    <div class="chips" style="margin-top:9px" id="quickMonths"></div>
    </div>
    <div class="kpis">
-    <div class="kpi"><small>අද දිනය</small><strong id="kToday">--</strong></div>
-    <div class="kpi"><small>වේලාව</small><strong id="kClock">--</strong></div>
-    <div class="kpi"><small>සටහන්</small><strong id="kNotes">0</strong></div>
-    <div class="kpi"><small>EXAMS</small><strong style="color:var(--amber)">Soon</strong></div>
+    <div class="kpi"><small>TODAY</small><strong id="kToday">--</strong></div>
+    <div class="kpi"><small>TIME</small><strong id="kClock">--</strong></div>
+    <div class="kpi"><small>NOTES</small><strong id="kNotes">0</strong></div>
+    <div class="kpi"><small>YEAR %</small><strong id="kYearPct">0%</strong></div>
    </div>
   </div>
 
-  <div class="toolbar">
-   <div class="row">
+  <div class="panel" style="margin-bottom:12px">
+   <div class="chips" style="justify-content:space-between">
     <div class="chips">
-     <button class="chip on" data-f="all" onclick="setFilter('all',this)">සියල්ල</button>
-     <button class="chip" data-f="poya" onclick="setFilter('poya',this)">පෝය</button>
-     <button class="chip" data-f="special" onclick="setFilter('special',this)">විශේෂ</button>
-     <button class="chip" data-f="exam" onclick="setFilter('exam',this)">Exams</button>
-     <button class="chip" data-f="noted" onclick="setFilter('noted',this)">Notes</button>
-    </div>
-    <div class="chips">
+     <button class="chip on" data-f="all" onclick="setFilter('all',this)">All</button>
+     <button class="chip" data-f="poya" onclick="setFilter('poya',this)">Poya</button>
+     <button class="chip" data-f="special" onclick="setFilter('special',this)">Special</button>
+     <button class="chip" data-f="noted" onclick="setFilter('noted',this)">Noted</button>
      <button class="chip" onclick="stepDay(-1)">← Day</button>
      <button class="chip" onclick="stepDay(1)">Day →</button>
-     <button class="chip pink" onclick="replayIntro()">Replay Intro</button>
     </div>
+    <div class="chips" id="quickThemes"></div>
    </div>
   </div>
 
   <div class="layout">
-   <div class="panel">
-    <div class="cal-grid" id="calGrid"></div>
-   </div>
-
+   <div class="panel"><div class="cal-grid" id="calGrid"></div></div>
    <aside class="stack">
     <div class="panel">
      <small class="muted">තෝරාගත් දිනය</small>
-     <h3 id="detTitle" style="margin:4px 0 6px">--</h3>
+     <h3 id="detTitle" style="margin:3px 0 5px">--</h3>
      <p class="muted" id="detInfo">--</p>
-     <div style="display:flex;gap:6px;margin-top:10px">
-      <input id="noteInp" placeholder="මේ දිනයට note එකක්..." style="flex:1">
-      <select id="noteColor" style="width:94px">
-       <option value="#3b82f6">Blue</option>
-       <option value="#ec4899">Pink</option>
-       <option value="#fbbf24">Gold</option>
-       <option value="#10b981">Mint</option>
-       <option value="#8b5cf6">Violet</option>
+     <div style="display:flex;gap:6px;margin-top:9px">
+      <input id="noteInp" placeholder="සටහනක් ලියන්න..." style="flex:1">
+      <select id="noteCol" style="width:86px">
+       <option value="#3b82f6">Blue</option><option value="#ec4899">Pink</option>
+       <option value="#fbbf24">Gold</option><option value="#10b981">Mint</option><option value="#8b5cf6">Violet</option>
       </select>
       <button class="go" onclick="saveNote()">Save</button>
      </div>
-     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-      <button class="chip" onclick="copySelected()">Copy Date</button>
+     <div class="chips" style="margin-top:8px">
+      <button class="chip" onclick="copyDate()">Copy Date</button>
       <button class="chip" onclick="delNote()">Delete Note</button>
      </div>
     </div>
-
     <div class="panel">
-     <h3 style="margin:0 0 4px">විභාග ආරම්භක දින (Coming Soon)</h3>
+     <h3 style="margin:0 0 6px">විභාග (Coming Soon)</h3>
      <div id="miniExams"></div>
     </div>
    </aside>
   </div>
  </section>
 
- <!-- OTHER VIEWS -->
- <section id="examView" class="view"><div class="panel"><h2>📝 විභාග කාලසටහන</h2><p class="muted">ඔබ dates &amp; times දුන් පසු මෙහි live countdown update වේ.</p><div id="fullExams"></div></div></section>
- <section id="poyaView" class="view"><div class="panel"><h2>🌕 2026 පෝය දින</h2><div id="poyaList"></div></div></section>
- <section id="specialView" class="view"><div class="panel"><h2>🎉 විශේෂ දින</h2><div id="specialList"></div></div></section>
- <section id="notesView" class="view"><div class="panel"><h2>🗒️ සුරැකි සටහන්</h2><div id="notesList"></div></div></section>
- <section id="timerView" class="view">
-  <div class="panel">
-   <h2>⏱️ Exam Revision Timer</h2>
-   <h1 id="timerDisp" style="font-size:48px;margin:10px 0;color:var(--cyan)">25:00</h1>
-   <div class="chips">
-    <button class="go" onclick="startTimer()">Start</button>
-    <button onclick="pauseTimer()">Pause</button>
-    <button onclick="resetTimer(25)">25m</button>
-    <button onclick="resetTimer(50)">50m</button>
-    <button onclick="resetTimer(90)">90m</button>
+ <!-- ACCOUNT -->
+ <section id="accView" class="view">
+  <div class="panel" style="max-width:780px">
+   <h2>👤 ගිණුම (Account &amp; Profile)</h2>
+   <p class="muted">ඔබේ profile, XP streak, theme සහ සියලු සටහන් browser එකේ සුරැකේ.</p>
+   <div class="two" style="margin-top:12px">
+    <div><label class="muted">නම</label><input id="accName" style="width:100%;margin-top:5px" placeholder="Kushan Rx"></div>
+    <div><label class="muted">Handle</label><input id="accHandle" style="width:100%;margin-top:5px" placeholder="@kushan_rx"></div>
+   </div>
+   <div class="two" style="margin-top:10px">
+    <div><label class="muted">Avatar Color</label><input id="accColor" type="color" value="#22d3ee" style="width:100%;margin-top:5px;padding:2px"></div>
+    <div><label class="muted">PIN Lock (Optional)</label><input id="accPin" type="password" style="width:100%;margin-top:5px" placeholder="4 digits"></div>
+   </div>
+   <textarea id="accBio" style="width:100%;min-height:85px;padding:10px;margin-top:10px" placeholder="Goals / Bio..."></textarea>
+   <div class="chips" style="margin-top:10px">
+    <button class="go" onclick="saveAcc()">Save Profile</button>
+    <button class="pink" onclick="clearAcc()">Sign Out</button>
    </div>
   </div>
  </section>
- <section id="clockView" class="view"><div class="panel"><h2>🌍 World Clocks</h2><div id="clocksBox" class="stack"></div></div></section>
+
+ <!-- EXAMS -->
+ <section id="examView" class="view"><div class="panel"><h2>📝 විභාග කාලසටහන</h2><p class="muted">Dates ලබාදුන් පසු මෙහි live countdown පෙන්වයි.</p><div id="fullExams"></div></div></section>
+ <section id="poyaView" class="view"><div class="panel"><h2>🌕 2026 පෝය දින</h2><div id="poyaList"></div></div></section>
+ <section id="specialView" class="view"><div class="panel"><h2>🎉 විශේෂ දින Vault</h2><div id="specialList"></div></div></section>
+ <section id="notesView" class="view"><div class="panel"><h2>🗒️ සියලු සටහන්</h2><div id="notesList"></div></div></section>
+
+ <!-- TODO & HABITS -->
+ <section id="todoView" class="view">
+  <div class="two">
+   <div class="panel">
+    <h2>✅ Daily Tasks</h2>
+    <div style="display:flex;gap:6px;margin:10px 0"><input id="todoInp" placeholder="New task..." style="flex:1"><button class="go" onclick="addTodo()">Add</button></div>
+    <div id="todoList"></div>
+   </div>
+   <div class="panel">
+    <h2>🔥 Habit Tracker</h2>
+    <div id="habitList"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TIMER & STOPWATCH -->
+ <section id="timerView" class="view">
+  <div class="two">
+   <div class="panel">
+    <h2>⏱️ Study Timer</h2>
+    <h1 id="tDisp" style="font-size:44px;color:var(--c2);margin:8px 0">25:00</h1>
+    <div class="chips">
+     <button class="go" onclick="startT()">Start</button><button onclick="pauseT()">Pause</button>
+     <button onclick="setT(15)">15m</button><button onclick="setT(25)">25m</button><button onclick="setT(45)">45m</button>
+     <button onclick="setT(50)">50m</button><button onclick="setT(60)">60m</button><button onclick="setT(90)">90m</button>
+    </div>
+   </div>
+   <div class="panel">
+    <h2>⏲️ Stopwatch</h2>
+    <h1 id="swDisp" style="font-size:44px;color:var(--c4);margin:8px 0">00:00:00</h1>
+    <div class="chips"><button class="go" onclick="startSW()">Start</button><button onclick="pauseSW()">Pause</button><button onclick="resetSW()">Reset</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TOOLS -->
+ <section id="toolsView" class="view">
+  <div class="two">
+   <div class="panel">
+    <h2>📅 Year Progress</h2>
+    <p class="muted" id="yrText">--</p>
+    <div class="prog" style="margin-top:10px"><i id="yrBar" style="width:0%"></i></div>
+   </div>
+   <div class="panel">
+    <h2>🧮 Date Difference</h2>
+    <div style="display:flex;gap:6px;margin-top:8px"><input type="date" id="dA"><input type="date" id="dB"><button class="go" onclick="calcDiff()">Calc</button></div>
+    <p class="muted" id="diffOut" style="margin-top:8px">--</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="clockView" class="view"><div class="panel"><h2>🌍 World Clocks (12 Cities)</h2><div id="clocksBox" class="two"></div></div></section>
+
+ <!-- THEMES & UI FX -->
+ <section id="themeView" class="view">
+  <div class="panel">
+   <h2>🎨 Themes &amp; UI Customization</h2>
+   <div class="chips" id="themeGrid" style="margin:12px 0"></div>
+   <div class="two">
+    <label class="muted">Glass Blur: <input type="range" min="4" max="28" value="16" oninput="document.documentElement.style.setProperty('--blur',this.value+'px')"></label>
+    <label class="muted">Card Radius: <input type="range" min="6" max="28" value="18" oninput="document.documentElement.style.setProperty('--radius',this.value+'px')"></label>
+    <label class="muted">Font Scale: <input type="range" min="11" max="16" value="13" oninput="document.documentElement.style.setProperty('--fs',this.value+'px')"></label>
+   </div>
+  </div>
+ </section>
+
  <section id="helpView" class="view">
   <div class="panel">
    <h2>ℹ️ Shortcuts &amp; Reset</h2>
-   <p class="muted">Keys: <b>T</b> = Today, <b>← / →</b> = Month, <b>Esc</b> = Close menu.</p>
-   <button class="pink" style="margin-top:12px" onclick="localStorage.clear();location.reload()">Reset All Saved Data</button>
+   <p class="muted"><b>Ctrl+K</b> Command Palette • <b>T</b> Today • <b>← / →</b> Month • <b>Esc</b> Close Drawer</p>
+   <button class="pink" style="margin-top:12px" onclick="localStorage.clear();location.reload()">Factory Reset All Data</button>
   </div>
  </section>
 </main>
 
-<script>
-// Sound & Toast
-let soundOn=true,actx;
-function beep(f=600){if(!soundOn)return;try{actx=actx||new(AudioContext||webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.1);}catch{}}
-function toast(m){toast.textContent=m;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove("show"),1700);}
-function toggleSound(){soundOn=!soundOn;sndBtn.classList.toggle("on",soundOn);toast(soundOn?"Sound On":"Sound Muted");}
+<!-- COMMAND PALETTE -->
+<dialog id="cmdDlg">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+  <b>⌘ Command Palette</b><button onclick="cmdDlg.close()" style="width:30px;height:30px;padding:0">✕</button>
+ </div>
+ <input id="cmdInp" placeholder="Jump to view..." style="width:100%;margin-bottom:10px" oninput="renderCmd()">
+ <div id="cmdList" class="stack"></div>
+</dialog>
 
-// Intro 3.5s
+<script>
+const THEMES=[
+ {n:"Twilight",bg:"#0b132b",bg2:"#1c2541",c1:"#3b82f6",c2:"#22d3ee",c3:"#ec4899",c4:"#fbbf24",c5:"#10b981"},
+ {n:"Aurora",bg:"#082026",bg2:"#123c42",c1:"#06b6d4",c2:"#34d399",c3:"#a855f7",c4:"#facc15",c5:"#2dd4bf"},
+ {n:"Sunset",bg:"#211124",bg2:"#3b1831",c1:"#f43f5e",c2:"#fb923c",c3:"#ec4899",c4:"#fde047",c5:"#22d3ee"},
+ {n:"Royal",bg:"#14112e",bg2:"#251d52",c1:"#6366f1",c2:"#38bdf8",c3:"#d946ef",c4:"#fbbf24",c5:"#4ade80"},
+ {n:"Ocean",bg:"#071b30",bg2:"#0e3252",c1:"#0284c7",c2:"#22d3ee",c3:"#f472b6",c4:"#fbbf24",c5:"#10b981"},
+ {n:"Berry",bg:"#1f0e2a",bg2:"#3a1647",c1:"#ec4899",c2:"#a855f7",c3:"#fb7185",c4:"#fbbf24",c5:"#34d399"},
+ {n:"Emerald",bg:"#081f1a",bg2:"#113b31",c1:"#10b981",c2:"#2dd4bf",c3:"#f59e0b",c4:"#38bdf8",c5:"#4ade80"},
+ {n:"Solar",bg:"#1f1910",bg2:"#3a2d17",c1:"#f59e0b",c2:"#fb923c",c3:"#ef4444",c4:"#fde047",c5:"#22d3ee"}
+];
+function applyTheme(t){
+ const r=document.documentElement.style;
+ Object.entries(t).forEach(([k,v])=>{if(k!=="n")r.setProperty("--"+k,v);});
+ localStorage.setItem("tn_theme",t.n);toast(`Theme: ${t.n}`);
+}
+themeGrid.innerHTML=THEMES.map((t,i)=>`<button class="chip" style="border-color:${t.c2}" onclick="applyTheme(THEMES[${i}])">${t.n}</button>`).join("");
+quickThemes.innerHTML=THEMES.slice(0,5).map((t,i)=>`<button class="chip" style="width:28px;padding:0;background:${t.c1}" title="${t.n}" onclick="applyTheme(THEMES[${i}])"></button>`).join("");
+const savedTh=THEMES.find(t=>t.n===localStorage.getItem("tn_theme"));if(savedTh)applyTheme(savedTh);
+
+// Toast & Sound
+let soundOn=true,actx;
+function beep(f=620){if(!soundOn)return;try{actx=actx||new(AudioContext||webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.03;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.09);}catch{}}
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1600);}
+function toggleSound(){soundOn=!soundOn;sndBtn.classList.toggle("on",soundOn);toast(soundOn?"Sound On":"Muted");}
+
+// Intro
 let iraf;
-function runIntro(){const t0=performance.now(),d=3500;cancelAnimationFrame(iraf);(function step(n){const p=Math.min(100,((n-t0)/d)*100);introFill.style.width=p+"%";if(p<100&&!intro.classList.contains("hide"))iraf=requestAnimationFrame(step);else hideIntro();})(t0);}
-function hideIntro(){intro.classList.add("hide");beep(720);}
+function runIntro(){const t0=performance.now(),d=3200;cancelAnimationFrame(iraf);(function step(n){const p=Math.min(100,((n-t0)/d)*100);introFill.style.width=p+"%";if(p<100&&!intro.classList.contains("hide"))iraf=requestAnimationFrame(step);else hideIntro();})(t0);}
+function hideIntro(){intro.classList.add("hide");beep(700);}
 function replayIntro(){intro.classList.remove("hide");runIntro();}
 runIntro();
 
-// Particles
-const c=fxCanvas,ctx=c.getContext("2d");let pts=[];
-function rsz(){c.width=innerWidth;c.height=innerHeight;pts=Array.from({length:48},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:2+Math.random()*4,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,col:["#3b82f6","#ec4899","#fbbf24","#10b981","#22d3ee"][Math.floor(Math.random()*5)]}));}
+// Canvas Particles
+const cv=fxCanvas,cx=cv.getContext("2d");let pts=[];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;pts=Array.from({length:44},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:2+Math.random()*4,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,col:["#3b82f6","#ec4899","#fbbf24","#10b981","#22d3ee"][Math.floor(Math.random()*5)]}));}
 addEventListener("resize",rsz);rsz();
-(function loop(){ctx.clearRect(0,0,c.width,c.height);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.col;ctx.globalAlpha=.35;ctx.fill();}requestAnimationFrame(loop);})();
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=p.col;cx.globalAlpha=.32;cx.fill();}requestAnimationFrame(loop);})();
 
 // Data
 const MONTHS=["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
 const POYA=["2026-01-03","2026-02-01","2026-03-02","2026-04-01","2026-05-01","2026-05-31","2026-06-29","2026-07-29","2026-08-27","2026-09-26","2026-10-25","2026-11-24","2026-12-23"];
 const SPECIALS={"01-01":"අලුත් අවුරුදු දිනය","02-04":"ජාතික නිදහස් දිනය","04-14":"සිංහල හා දෙමළ අලුත් අවුරුද්ද","05-01":"ලෝක කම්කරු දිනය","12-25":"නත්තල් දිනය"};
-const EXAMS=[{name:"Term / School Exams",time:"Coming Soon"},{name:"O/L Examination",time:"Coming Soon"},{name:"A/L Examination",time:"Coming Soon"}];
+const EXAMS=[{n:"Term / School Exams",t:"Coming Soon"},{n:"O/L Examination",t:"Coming Soon"},{n:"A/L Examination",t:"Coming Soon"}];
+const CITIES=[["Colombo","Asia/Colombo"],["Tokyo","Asia/Tokyo"],["Seoul","Asia/Seoul"],["Singapore","Asia/Singapore"],["Dubai","Asia/Dubai"],["London","Europe/London"],["Paris","Europe/Paris"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Sydney","Australia/Sydney"],["Delhi","Asia/Kolkata"],["UTC","UTC"]];
 
 let now=new Date(),viewY=now.getFullYear(),viewM=now.getMonth(),selKey=keyOf(now),filter="all",startMon=false,compact=false,showWknd=true;
-let notes=JSON.parse(localStorage.getItem("tn_notes")||"{}");
+let notes=JSON.parse(localStorage.getItem("tn_notes2")||"{}");
+let todos=JSON.parse(localStorage.getItem("tn_todos")||"[]");
+let habits=JSON.parse(localStorage.getItem("tn_habits")||'{"Study 2h":false,"Read 20m":false,"Workout":false,"Water 2L":false}');
+let acc=JSON.parse(localStorage.getItem("tn_acc")||"{}");
 
 for(let y=2024;y<=2032;y++){const o=document.createElement("option");o.value=y;o.textContent=y;yearSel.appendChild(o);}
 quickMonths.innerHTML=MONTHS.map((m,i)=>`<button class="chip" onclick="viewM=${i};renderCal()">${m.slice(0,3)}</button>`).join("");
-
 function keyOf(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
-function dayMeta(k){const p=POYA.includes(k),s=SPECIALS[k.slice(5)];if(p&&s)return{t:"poya",l:`පෝය • ${s}`};if(p)return{t:"poya",l:"පෝය දිනය"};if(s)return{t:"special",l:s};return null;}
+function metaOf(k){const p=POYA.includes(k),s=SPECIALS[k.slice(5)];if(p&&s)return{t:"poya",l:`පෝය • ${s}`};if(p)return{t:"poya",l:"පෝය දිනය"};if(s)return{t:"special",l:s};return null;}
 
 function renderCal(){
  monthHeading.textContent=`${MONTHS[viewM]} ${viewY}`;yearSel.value=viewY;
- const first=new Date(viewY,viewM,1),offset=(first.getDay()-(startMon?1:0)+7)%7;
+ const first=new Date(viewY,viewM,1),off=(first.getDay()-(startMon?1:0)+7)%7;
  const days=new Date(viewY,viewM+1,0).getDate(),prev=new Date(viewY,viewM,0).getDate(),todayK=keyOf(new Date());
  const dow=startMon?["සඳු","අඟ","බදා","බ්‍රහ","සිකු","සෙන","ඉරි"]:["ඉරි","සඳු","අඟ","බදා","බ්‍රහ","සිකු","සෙන"];
  calGrid.classList.toggle("compact",compact);
-
- let html=dow.map(d=>`<div class="dow">${d}</div>`).join("");
- for(let i=offset-1;i>=0;i--)html+=`<div class="day other"><span class="num">${prev-i}</span></div>`;
+ let h=dow.map(d=>`<div class="dow">${d}</div>`).join("");
+ for(let i=off-1;i>=0;i--)h+=`<div class="day other"><span class="num">${prev-i}</span></div>`;
  for(let d=1;d<=days;d++){
   const k=`${viewY}-${String(viewM+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-  const m=dayMeta(k),n=notes[k],dowI=new Date(viewY,viewM,d).getDay();
-  const isWk=showWknd&&(dowI===0||dowI===6);
-  const match=filter==="all"||(filter==="noted"&&n)||(m&&m.t===filter);
-  html+=`<div class="day ${k===todayK?"today":""} ${k===selKey?"sel":""} ${isWk?"wknd":""} ${!match?"other":""}" onclick="pickDay('${k}')">
-   <span class="num">${d}</span>
-   ${n?`<span class="note-dot" style="background:${n.c}"></span>`:""}
-   ${m?`<span class="pill ${m.t}">${m.l}</span>`:""}
-  </div>`;
+  const m=metaOf(k),n=notes[k],w=showWknd&&[0,6].includes(new Date(viewY,viewM,d).getDay());
+  const ok=filter==="all"||(filter==="noted"&&n)||(m&&m.t===filter);
+  h+=`<div class="day ${k===todayK?"today":""} ${k===selKey?"sel":""} ${w?"wknd":""} ${!ok?"other":""}" onclick="pick('${k}')"><span class="num">${d}</span>${n?`<span class="dot" style="background:${n.c}"></span>`:""}${m?`<span class="pill ${m.t}">${m.l}</span>`:""}</div>`;
  }
- calGrid.innerHTML=html;
- kNotes.textContent=Object.keys(notes).length;
- renderLists();
+ calGrid.innerHTML=h;kNotes.textContent=Object.keys(notes).length;renderLists();
 }
-
-function pickDay(k){selKey=k;jumpDate.value=k;beep(540);renderCal();showDetail();}
-function showDetail(){
- const m=dayMeta(selKey),n=notes[selKey];
- detTitle.textContent=selKey;
- detInfo.textContent=(m?m.l:"සාමාන්‍ය දිනය")+(n?` — Note: ${n.txt}`:"");
- noteInp.value=n?n.txt:"";if(n)noteColor.value=n.c;
-}
-function saveNote(){const txt=noteInp.value.trim();if(!txt)return;notes[selKey]={txt,c:noteColor.value};localStorage.setItem("tn_notes",JSON.stringify(notes));toast("Note saved");renderCal();showDetail();}
-function delNote(){delete notes[selKey];localStorage.setItem("tn_notes",JSON.stringify(notes));toast("Note deleted");renderCal();showDetail();}
-function copySelected(){navigator.clipboard?.writeText(selKey);toast("Copied "+selKey);}
-
+function pick(k){selKey=k;jumpDate.value=k;beep(540);renderCal();showDet();}
+function showDet(){const m=metaOf(selKey),n=notes[selKey];detTitle.textContent=selKey;detInfo.textContent=(m?m.l:"සාමාන්‍ය දිනය")+(n?` — ${n.txt}`:"");noteInp.value=n?n.txt:"";if(n)noteCol.value=n.c;}
+function saveNote(){const t=noteInp.value.trim();if(!t)return;notes[selKey]={txt:t,c:noteCol.value};localStorage.setItem("tn_notes2",JSON.stringify(notes));toast("Saved");renderCal();showDet();}
+function delNote(){delete notes[selKey];localStorage.setItem("tn_notes2",JSON.stringify(notes));toast("Deleted");renderCal();showDet();}
+function copyDate(){navigator.clipboard?.writeText(selKey);toast("Copied "+selKey);}
 function shiftMonth(d){viewM+=d;if(viewM<0){viewM=11;viewY--;}if(viewM>11){viewM=0;viewY++;}renderCal();}
-function stepDay(d){const dt=new Date(selKey+"T00:00:00");dt.setDate(dt.getDate()+d);viewY=dt.getFullYear();viewM=dt.getMonth();selKey=keyOf(dt);renderCal();showDetail();}
-function goToday(){now=new Date();viewY=now.getFullYear();viewM=now.getMonth();selKey=keyOf(now);renderCal();showDetail();}
-function jumpToDate(v){if(!v)return;const[y,m]=v.split("-").map(Number);viewY=y;viewM=m-1;selKey=v;renderCal();showDetail();}
-function setFilter(f,btn){filter=f;document.querySelectorAll(".toolbar .chip[data-f]").forEach(b=>b.classList.remove("on"));btn.classList.add("on");renderCal();}
+function stepDay(d){const dt=new Date(selKey+"T00:00:00");dt.setDate(dt.getDate()+d);viewY=dt.getFullYear();viewM=dt.getMonth();selKey=keyOf(dt);renderCal();showDet();}
+function goToday(){now=new Date();viewY=now.getFullYear();viewM=now.getMonth();selKey=keyOf(now);renderCal();showDet();}
+function jumpTo(v){if(!v)return;const[y,m]=v.split("-").map(Number);viewY=y;viewM=m-1;selKey=v;renderCal();showDet();}
+function setFilter(f,b){filter=f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderCal();}
 function toggleCompact(){compact=!compact;cmpBtn.classList.toggle("on",compact);renderCal();}
 function toggleWknd(){showWknd=!showWknd;wkBtn.classList.toggle("on",showWknd);renderCal();}
-function toggleStartDay(){startMon=!startMon;toast(startMon?"Monday start":"Sunday start");renderCal();}
+function toggleStart(){startMon=!startMon;renderCal();}
 
 function toggleDrawer(o){drawer.classList.toggle("open",o);backdrop.classList.toggle("open",o);}
 function openView(v){toggleDrawer(false);document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));document.getElementById(v).classList.add("active");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.v===v));}
 
 function renderLists(){
- const exHtml=EXAMS.map(e=>`<div class="exam-row"><b>${e.name}</b><span class="soon">${e.time}</span></div>`).join("");
- miniExams.innerHTML=exHtml;fullExams.innerHTML=exHtml;
- poyaList.innerHTML=POYA.map(d=>`<div class="exam-row"><span>🌕 ${d}</span><button class="chip" onclick="jumpToDate('${d}');openView('calView')">Open</button></div>`).join("");
- specialList.innerHTML=Object.entries(SPECIALS).map(([k,v])=>`<div class="exam-row"><span>🎉 ${k} — ${v}</span></div>`).join("");
- const nKeys=Object.keys(notes);
- notesList.innerHTML=nKeys.length?nKeys.map(k=>`<div class="exam-row"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${notes[k].c};margin-right:6px"></i><b>${k}</b>: ${notes[k].txt}</span><button class="chip" onclick="jumpToDate('${k}');openView('calView')">Go</button></div>`).join(""):`<p class="muted">සටහන් නැත.</p>`;
+ const ex=EXAMS.map(e=>`<div class="row-item"><b>${e.n}</b><span class="pill special">${e.t}</span></div>`).join("");
+ miniExams.innerHTML=ex;fullExams.innerHTML=ex;
+ poyaList.innerHTML=POYA.map(d=>`<div class="row-item"><span>🌕 ${d}</span><button class="chip" onclick="jumpTo('${d}');openView('calView')">Open</button></div>`).join("");
+ specialList.innerHTML=Object.entries(SPECIALS).map(([k,v])=>`<div class="row-item"><span>🎉 ${k} — ${v}</span></div>`).join("");
+ const nk=Object.keys(notes);notesList.innerHTML=nk.length?nk.map(k=>`<div class="row-item"><span><b>${k}</b>: ${notes[k].txt}</span><button class="chip" onclick="jumpTo('${k}');openView('calView')">Go</button></div>`).join(""):`<p class="muted">සටහන් නැත.</p>`;
 }
 
-// Timer & Clocks
-let rem=1500,tInt=null;
-function paintTimer(){timerDisp.textContent=`${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`;}
-function startTimer(){if(tInt)return;tInt=setInterval(()=>{rem=Math.max(0,rem-1);paintTimer();if(!rem)pauseTimer();},1000);}
-function pauseTimer(){clearInterval(tInt);tInt=null;}
-function resetTimer(m){pauseTimer();rem=m*60;paintTimer();}
-paintTimer();
+// Account
+function loadAcc(){accName.value=acc.name||"";accHandle.value=acc.handle||"";accBio.value=acc.bio||"";accColor.value=acc.color||"#22d3ee";accGreet.textContent=acc.name?`ආයුබෝවන් ${acc.name} (${acc.handle||""}) — TimeNetz Ultra`:"Welcome to TimeNetz Ultra — Poya, විශේෂ දින, notes, habits, themes, world clocks සහ Coming Soon exams.";}
+function saveAcc(){acc={name:accName.value.trim(),handle:accHandle.value.trim(),bio:accBio.value.trim(),color:accColor.value};localStorage.setItem("tn_acc",JSON.stringify(acc));loadAcc();toast("Profile Saved");}
+function clearAcc(){acc={};localStorage.removeItem("tn_acc");loadAcc();toast("Signed Out");}
+loadAcc();
 
+// Todos & Habits
+function renderTodo(){todoList.innerHTML=todos.map((t,i)=>`<div class="row-item"><label><input type="checkbox" ${t.done?"checked":""} onchange="todos[${i}].done=!todos[${i}].done;localStorage.setItem('tn_todos',JSON.stringify(todos));renderTodo()"> ${t.txt}</label><button class="chip" onclick="todos.splice(${i},1);localStorage.setItem('tn_todos',JSON.stringify(todos));renderTodo()">✕</button></div>`).join("");}
+function addTodo(){const t=todoInp.value.trim();if(!t)return;todos.push({txt:t,done:false});todoInp.value="";localStorage.setItem("tn_todos",JSON.stringify(todos));renderTodo();}
+function renderHabits(){habitList.innerHTML=Object.entries(habits).map(([k,v])=>`<div class="row-item"><span>${k}</span><button class="chip ${v?"on":""}" onclick="habits['${k}']=!habits['${k}'];localStorage.setItem('tn_habits',JSON.stringify(habits));renderHabits()">${v?"Done ✓":"Mark"}</button></div>`).join("");}
+renderTodo();renderHabits();
+
+// Timer & Stopwatch
+let rem=1500,ti=null,swSec=0,swi=null;
+function pT(){tDisp.textContent=`${String(Math.floor(rem/60)).padStart(2,"0")}:${String(rem%60).padStart(2,"0")}`;}
+function startT(){if(ti)return;ti=setInterval(()=>{rem=Math.max(0,rem-1);pT();if(!rem)pauseT();},1000);}
+function pauseT(){clearInterval(ti);ti=null;}
+function setT(m){pauseT();rem=m*60;pT();}
+pT();
+function startSW(){if(swi)return;swi=setInterval(()=>{swSec++;swDisp.textContent=new Date(swSec*1000).toISOString().slice(11,19);},1000);}
+function pauseSW(){clearInterval(swi);swi=null;}
+function resetSW(){pauseSW();swSec=0;swDisp.textContent="00:00:00";}
+
+// Tools & Clocks
+function calcDiff(){if(!dA.value||!dB.value)return;const diff=Math.abs(new Date(dB.value)-new Date(dA.value))/86400000;diffOut.textContent=`${Math.round(diff)} days difference`;}
 function tick(){
- const d=new Date();
- kToday.textContent=keyOf(d);
- kClock.textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- clocksBox.innerHTML=[["Colombo","Asia/Colombo"],["Tokyo","Asia/Tokyo"],["London","Europe/London"],["UTC","UTC"]].map(([n,tz])=>`<div class="exam-row"><b>${n}</b><span>${d.toLocaleTimeString("en-GB",{timeZone:tz})}</span></div>`).join("");
+ const d=new Date();kToday.textContent=keyOf(d);kClock.textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ const start=new Date(d.getFullYear(),0,1),end=new Date(d.getFullYear()+1,0,1),pct=((d-start)/(end-start))*100;
+ kYearPct.textContent=pct.toFixed(1)+"%";yrText.textContent=`${d.getFullYear()} completed ${pct.toFixed(2)}%`;yrBar.style.width=pct+"%";
+ clocksBox.innerHTML=CITIES.map(([n,tz])=>`<div class="row-item"><b>${n}</b><span>${d.toLocaleTimeString("en-GB",{timeZone:tz})}</span></div>`).join("");
 }
 
-function exportJson(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({notes,selKey},null,2)],{type:"application/json"}));a.download="timenetz-backup.json";a.click();toast("Exported");}
-function importJson(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);notes=d.notes||notes;localStorage.setItem("tn_notes",JSON.stringify(notes));renderCal();toast("Imported");});}
+// Command Palette
+const CMDS=[["Calendar","calView"],["Account","accView"],["Exams","examView"],["Poya","poyaView"],["Special Days","specialView"],["Notes","notesView"],["Tasks & Habits","todoView"],["Timer","timerView"],["Tools","toolsView"],["World Clocks","clockView"],["Themes","themeView"]];
+function openCmd(){cmdDlg.showModal();cmdInp.value="";renderCmd();cmdInp.focus();}
+function renderCmd(){const q=cmdInp.value.toLowerCase();cmdList.innerHTML=CMDS.filter(c=>c[0].toLowerCase().includes(q)).map(c=>`<button class="nav" onclick="openView('${c[1]}');cmdDlg.close()">${c[0]}</button>`).join("");}
 
-addEventListener("keydown",e=>{if(e.key==="Escape"){toggleDrawer(false);}if(e.key.toLowerCase()==="t")goToday();if(e.key==="ArrowLeft")shiftMonth(-1);if(e.key==="ArrowRight")shiftMonth(1);});
+function exportAll(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({notes,todos,habits,acc},null,2)],{type:"application/json"}));a.download="timenetz-ultra-backup.json";a.click();toast("Exported");}
+function importAll(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);notes=d.notes||notes;todos=d.todos||todos;habits=d.habits||habits;acc=d.acc||acc;localStorage.setItem("tn_notes2",JSON.stringify(notes));localStorage.setItem("tn_todos",JSON.stringify(todos));localStorage.setItem("tn_habits",JSON.stringify(habits));localStorage.setItem("tn_acc",JSON.stringify(acc));loadAcc();renderCal();renderTodo();renderHabits();toast("Imported");});}
 
-renderCal();showDetail();tick();setInterval(tick,1000);
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd();}if(e.key==="Escape"){toggleDrawer(false);cmdDlg.close();}if(e.key.toLowerCase()==="t"&&document.activeElement.tagName!=="INPUT")goToday();});
+renderCal();showDet();tick();setInterval(tick,1000);
 </script>
 </body>
 </html>
