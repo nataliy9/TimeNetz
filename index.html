@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeNetz — Smart Calendar & Exam Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f5f7fc;
+ --surface:rgba(255,255,255,.78);
+ --surface2:rgba(255,255,255,.94);
+ --ink:#0f172a;
+ --muted:#5b677d;
+ --line:rgba(15,23,42,.1);
+ --blue:#2563eb;
+ --coral:#f43f5e;
+ --amber:#f59e0b;
+ --teal:#0d9488;
+ --violet:#7c3aed;
+ --pink:#ec4899;
+ --sky:#0284c7;
+}
+*{box-sizing:border-box}
+html,body{
+ margin:0;min-height:100vh;color:var(--ink);
+ font-family:'Noto Sans Sinhala','Segoe UI',system-ui,sans-serif;
+ background:
+  radial-gradient(circle at 10% 10%,rgba(37,99,235,.16),transparent 42%),
+  radial-gradient(circle at 90% 12%,rgba(236,72,153,.15),transparent 42%),
+  radial-gradient(circle at 50% 95%,rgba(13,148,136,.14),transparent 48%),
+  var(--bg);
+ overflow-x:hidden;
+}
+
+#orbCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* INTRO */
+#intro{
+ position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#ffffff 0%,#eef4ff 48%,#fdf2f8 100%);
+ transition:opacity .7s ease,transform .7s ease,visibility .7s ease;
+}
+#intro.hide{opacity:0;transform:scale(1.06);visibility:hidden}
+.intro-ring{
+ width:132px;height:132px;border-radius:36px;display:grid;place-items:center;position:relative;
+ background:#fff;border:2px solid rgba(37,99,235,.22);
+ box-shadow:0 24px 60px rgba(37,99,235,.2),0 0 0 10px rgba(236,72,153,.08);
+ animation:pulseCard 1.5s ease-in-out infinite alternate;
+}
+@keyframes pulseCard{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
+.intro-logo{
+ font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:2px;margin-top:20px;
+ background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--amber),var(--teal));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.intro-bar{width:250px;height:6px;border-radius:999px;background:rgba(15,23,42,.1);overflow:hidden;margin-top:14px}
+.intro-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--amber),var(--teal))}
+
+/* HEADER */
+header{
+ position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);
+ background:rgba(255,255,255,.82);border-bottom:1px solid var(--line);
+ padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;cursor:pointer}
+.swatches{display:flex;gap:5px}
+.swatches i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hdr-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{
+ font-family:inherit;height:38px;border-radius:12px;border:1px solid var(--line);
+ background:var(--surface2);color:var(--ink);padding:0 13px;font-size:13px;
+}
+button{font-weight:700;cursor:pointer;transition:.18s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.15)}
+button.primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border:0}
+button.active{border-color:var(--teal);color:var(--teal);background:#f0fdfa}
+
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px 18px 64px}
+.hero{
+ border-radius:26px;padding:26px;margin-bottom:18px;
+ background:linear-gradient(125deg,rgba(255,255,255,.92),rgba(239,246,255,.85) 55%,rgba(253,242,248,.88));
+ border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 50px rgba(15,23,42,.08);
+ display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:center;
+}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,3.6vw,36px)}
+.muted{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.stat small{display:block;font-size:11px;color:var(--muted)}
+.stat strong{font-size:18px;color:var(--blue)}
+
+.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:18px;align-items:start}
+@media(max-width:960px){.layout{grid-template-columns:1fr}}
+
+.card{
+ background:var(--surface);backdrop-filter:blur(16px);
+ border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:20px;
+ box-shadow:0 16px 40px rgba(15,23,42,.06);
+}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.dow{text-align:center;font-size:12px;font-weight:800;color:var(--muted);padding:6px 0}
+.day{
+ min-height:76px;border-radius:15px;padding:8px;background:#fff;border:1px solid var(--line);
+ display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.16s;
+}
+.day:hover{transform:translateY(-2px);border-color:var(--blue)}
+.day.muted-day{opacity:.42;background:#f8fafc}
+.day.today{border:2px solid var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.day.selected{background:linear-gradient(160deg,#eff6ff,#fdf2f8);border-color:var(--violet)}
+.day .num{font-weight:800;font-size:13.5px}
+.pill{font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;display:inline-block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.poya{background:#fef3c7;color:#92400e}
+.pill.special{background:#fce7f3;color:#9d174d}
+.pill.exam{background:#dbeafe;color:#1d4ed8}
+
+.stack{display:flex;flex-direction:column;gap:14px}
+.exam-item{
+ background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.soon{
+ padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;
+ background:linear-gradient(90deg,rgba(37,99,235,.14),rgba(236,72,153,.16));color:var(--violet);
+}
+.detail-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<canvas id="orbCanvas"></canvas>
+
+<!-- ANIMATED INTRO -->
+<div id="intro">
+ <div class="intro-ring">
+  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+   <circle cx="32" cy="32" r="24" stroke="url(#tg)" stroke-width="5"/>
+   <path d="M32 18V32L42 38" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+   <defs><linearGradient id="tg" x1="6" y1="6" x2="58" y2="58"><stop stop-color="#2563eb"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+  </svg>
+ </div>
+ <div class="intro-logo">TimeNetz</div>
+ <div class="muted">Smart Calendar • Poya Days • Exam Countdown</div>
+ <div class="intro-bar"><div class="intro-fill" id="introFill"></div></div>
+ <button onclick="hideIntro()" style="margin-top:16px;border-radius:999px">ඇතුළු වන්න →</button>
+</div>
+
+<header>
+ <div class="brand" onclick="replayIntro()">
+  <span>TimeNetz</span>
+  <span class="swatches">
+   <i style="background:#2563eb"></i><i style="background:#f43f5e"></i><i style="background:#f59e0b"></i>
+   <i style="background:#0d9488"></i><i style="background:#7c3aed"></i><i style="background:#ec4899"></i>
+  </span>
+ </div>
+ <div class="hdr-actions">
+  <button class="active" id="fAll" onclick="setFilter('all',this)">සියල්ල</button>
+  <button id="fPoya" onclick="setFilter('poya',this)">පෝය දින</button>
+  <button id="fSpecial" onclick="setFilter('special',this)">විශේෂ දින</button>
+  <button class="primary" onclick="jumpToday()">අද දිනය</button>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div>
+   <h1>කාලය, පෝය දින සහ විභාග — එකම තැනක</h1>
+   <p class="muted">දින දර්ශනයේ ඕනෑම දිනයක් click කරලා එහි විශේෂත්වය බලන්න. විභාග දින දැනට <b>Coming Soon</b> ලෙස සකසා ඇත.</p>
+   <div class="legend">
+    <span class="pill poya">පෝය දිනය</span>
+    <span class="pill special">විශේෂ දිනය</span>
+    <span class="pill exam">විභාග (Soon)</span>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><small>අද දිනය</small><strong id="todayLbl">--</strong></div>
+   <div class="stat"><small>වත්මන් වේලාව</small><strong id="clockLbl">--</strong></div>
+   <div class="stat"><small>විභාග තත්ත්වය</small><strong style="color:var(--violet)">Coming Soon</strong></div>
+  </div>
+ </section>
+
+ <div class="layout">
+  <section class="card">
+   <div class="cal-head">
+    <div style="display:flex;gap:8px;align-items:center">
+     <button onclick="shiftMonth(-1)">←</button>
+     <h2 id="monthTitle" style="margin:0;font-size:19px"></h2>
+     <button onclick="shiftMonth(1)">→</button>
+    </div>
+    <select id="yearSel" onchange="jumpYear(+this.value)"></select>
+   </div>
+   <div class="cal-grid" id="calGrid"></div>
+  </section>
+
+  <aside class="stack">
+   <div class="detail-box" id="dayDetail">
+    <small class="muted">තෝරාගත් දිනයේ විස්තර</small>
+    <h3 id="detDate" style="margin:4px 0 6px">--</h3>
+    <p class="muted" id="detDesc">දිනයක් තෝරන්න.</p>
+   </div>
+
+   <div class="card" style="padding:18px">
+    <h3 style="margin:0 0 10px">විභාග ආරම්භක දින &amp; වේලාවන්</h3>
+    <div class="stack" id="examList"></div>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<script>
+// Intro
+let introRaf;
+function runIntro(){
+ const t0=performance.now(),dur=3200;cancelAnimationFrame(introRaf);
+ (function step(now){const p=Math.min(100,((now-t0)/dur)*100);introFill.style.width=p+"%";if(p<100&&!intro.classList.contains("hide"))introRaf=requestAnimationFrame(step);else hideIntro();})(t0);
+}
+function hideIntro(){intro.classList.add("hide");}
+function replayIntro(){intro.classList.remove("hide");runIntro();}
+runIntro();
+
+// Floating pastel orbs
+const c=orbCanvas,ctx=c.getContext("2d");let orbs=[];
+function resizeOrbs(){c.width=innerWidth;c.height=innerHeight;orbs=Array.from({length:24},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:18+Math.random()*46,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,col:["rgba(37,99,235,.09)","rgba(236,72,153,.09)","rgba(245,158,11,.09)","rgba(13,148,136,.09)"][Math.floor(Math.random()*4)]}));}
+addEventListener("resize",resizeOrbs);resizeOrbs();
+(function drawOrbs(){ctx.clearRect(0,0,c.width,c.height);for(const o of orbs){o.x+=o.vx;o.y+=o.vy;if(o.x<0||o.x>c.width)o.vx*=-1;if(o.y<0||o.y>c.height)o.vy*=-1;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fillStyle=o.col;ctx.fill();}requestAnimationFrame(drawOrbs);})();
+
+// Special & Poya samples (keyed by MM-DD + specific Poya dates)
+const SPECIALS={
+ "01-01":{type:"special",label:"අලුත් අවුරුදු දිනය",desc:"නව වසරේ ආරම්භය — සැලසුම් සහ ඉලක්ක සකස් කරන දිනය."},
+ "02-04":{type:"special",label:"ජාතික නිදහස් දිනය",desc:"ශ්‍රී ලංකා නිදහස් සමරු දිනය."},
+ "04-14":{type:"special",label:"සිංහල හා දෙමළ අලුත් අවුරුද්ද",desc:"සංස්කෘතික උත්සව සහ පවුලේ එකමුතුව."},
+ "05-01":{type:"special",label:"ලෝක කම්කරු දිනය",desc:"වැඩ කරන ජනතාවගේ අයිතිවාසිකම් සමරන ජාත්‍යන්තර දිනය."},
+ "12-25":{type:"special",label:"නත්තල් දිනය",desc:"සාමය සහ සතුට බෙදාගන්නා දිනය."}
+};
+const POYA_DATES=new Set([
+ "2026-01-03","2026-02-01","2026-03-02","2026-04-01","2026-05-01","2026-05-31",
+ "2026-06-29","2026-07-29","2026-08-27","2026-09-26","2026-10-25","2026-11-24","2026-12-23"
+]);
+
+const EXAMS=[
+ {name:"Term / School Exams",date:null,time:"Coming Soon"},
+ {name:"O/L Examination",date:null,time:"Coming Soon"},
+ {name:"A/L Examination",date:null,time:"Coming Soon"}
+];
+
+const MONTHS=["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි","අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
+const DOW=["ඉරි","සඳු","අඟ","බදා","බ්‍රහ","සිකු","සෙන"];
+
+let now=new Date(),viewY=now.getFullYear(),viewM=now.getMonth(),selectedKey=fmtKey(now),filterMode="all";
+
+for(let y=2024;y<=2032;y++){const o=document.createElement("option");o.value=y;o.textContent=y;yearSel.appendChild(o);}
+
+function fmtKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function setFilter(m,btn){filterMode=m;document.querySelectorAll("header button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderCal();}
+function shiftMonth(d){viewM+=d;if(viewM<0){viewM=11;viewY--;}if(viewM>11){viewM=0;viewY++;}renderCal();}
+function jumpYear(y){viewY=y;renderCal();}
+function jumpToday(){now=new Date();viewY=now.getFullYear();viewM=now.getMonth();selectedKey=fmtKey(now);renderCal();showDetail(selectedKey);}
+
+function getDayInfo(key){
+ const mmdd=key.slice(5);
+ const isPoya=POYA_DATES.has(key);
+ const sp=SPECIALS[mmdd];
+ if(isPoya&&sp)return{type:"poya",label:`පෝය • ${sp.label}`,desc:`පෝය දිනය සහ ${sp.desc}`};
+ if(isPoya)return{type:"poya",label:"පෝය දිනය",desc:"සඳ පිරෙන පෝය දිනය — ආගමික හා විවේක දිනය."};
+ if(sp)return{type:sp.type,label:sp.label,desc:sp.desc};
+ return null;
+}
+
+function renderCal(){
+ monthTitle.textContent=`${MONTHS[viewM]} ${viewY}`;
+ yearSel.value=viewY;
+ const first=new Date(viewY,viewM,1),startDow=first.getDay();
+ const daysInMonth=new Date(viewY,viewM+1,0).getDate();
+ const prevDays=new Date(viewY,viewM,0).getDate();
+ const todayKey=fmtKey(new Date());
+
+ let html=DOW.map(d=>`<div class="dow">${d}</div>`).join("");
+ for(let i=startDow-1;i>=0;i--)html+=`<div class="day muted-day"><span class="num">${prevDays-i}</span></div>`;
+
+ for(let d=1;d<=daysInMonth;d++){
+  const key=`${viewY}-${String(viewM+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  const info=getDayInfo(key);
+  const match=filterMode==="all"||(info&&info.type===filterMode);
+  const cls=["day",key===todayKey?"today":"",key===selectedKey?"selected":"",!match?"muted-day":""].join(" ");
+  html+=`<div class="${cls}" onclick="selectedKey='${key}';renderCal();showDetail('${key}')">
+   <span class="num">${d}</span>
+   ${info?`<span class="pill ${info.type}">${info.label}</span>`:""}
+  </div>`;
+ }
+ calGrid.innerHTML=html;
+}
+
+function showDetail(key){
+ const info=getDayInfo(key);
+ detDate.textContent=key;
+ detDesc.textContent=info?`${info.label} — ${info.desc}`:"සාමාන්‍ය දිනයක් (විශේෂ සටහන් එකතු කළ හැක).";
+}
+
+function renderExams(){
+ examList.innerHTML=EXAMS.map(e=>`<div class="exam-item">
+  <div><strong>${e.name}</strong><div class="muted">${e.date||"දිනය පසුව ඇතුළත් කෙරේ"}</div></div>
+  <span class="soon">${e.time}</span>
+ </div>`).join("");
+}
+
+function tickClock(){
+ const d=new Date();
+ todayLbl.textContent=fmtKey(d);
+ clockLbl.textContent=d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+
+renderExams();renderCal();showDetail(selectedKey);tickClock();setInterval(tickClock,1000);
+</script>
+</body>
+</html>
